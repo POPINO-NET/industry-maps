@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIエコシステム＆ツルハシ企業マップ（2026年12月版）｜全60社・日本企業19社</title>
+  <meta name="description" content="半導体・製造装置・電力冷却のツルハシ企業から基盤モデル・AIアプリまで、世界の主要AI関連企業60社（日本企業19社含む）のサプライチェーンと時価総額規模をインタラクティブに可視化。" />
+
+  <!-- Note・SNSリンクカード用 OGPメタタグ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AIエコシステム＆ツルハシ企業マップ（2026年12月版）" />
+  <meta property="og:description" content="NVIDIA・TSMC・東京エレクトロン・味の素・フジクラなど全60社の供給網と時価総額スケールを動かして確認できるインタラクティブ産業構造図。" />
+  <meta property="og:site_name" content="Industry Maps" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AIエコシステム＆ツルハシ企業マップ（2026年12月版）" />
+  <meta name="twitter:description" content="半導体・インフラの「ツルハシ企業」からLLM・アプリまで全60社の関係性と企業規模を可視化。" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* 点線アニメーション（サプライチェーン＆資本提携） */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .conn-line {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 0.9s linear infinite;
+    }
+
+    /* 企業カード基本アニメーション */
+    .company-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  opacity 0.25s ease;
+      user-select: none;
+    }
+    .company-card:hover {
+      transform: translateY(-2px);
+      z-index: 20;
+    }
+    .company-card.is-selected {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 0 2px #38bdf8, 0 10px 25px -5px rgba(56, 189, 248, 0.45);
+      z-index: 30;
+    }
+    .company-card.is-connected {
+      box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.75), 0 6px 18px -4px rgba(56, 189, 248, 0.3);
+      z-index: 25;
+    }
+    .company-card.is-dimmed {
+      opacity: 0.22;
+      filter: grayscale(65%);
+    }
+
+    /* バブルチャート用ホバー */
+    .bubble-node {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .bubble-node:hover {
+      filter: brightness(1.18);
+      z-index: 30;
+    }
+    .bubble-node.is-dimmed {
+      opacity: 0.16;
+      filter: grayscale(80%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- トップヘッダー＆コントロールバー -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- タイトル＆サブタイトル -->
+        <div class="flex items-start sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                2026年12月版
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                全60社 / 🇯🇵 日本19社
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white mt-1">
+              AIエコシステム＆ツルハシ企業マップ（2026年12月版）
+            </h1>
+          </div>
+        </div>
+
+        <!-- ビュー切り替え＆フィルター群 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- ビュー切り替えタブ -->
+          <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 shadow-inner">
+            <button id="btn-view-layers" onclick="switchView('layers')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500 text-slate-950 shadow">
+              🏗️ 5層エコシステム構造
+            </button>
+            <button id="btn-view-bubbles" onclick="switchView('bubbles')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white">
+              ⭕ 規模比較（面積比例バブル）
+            </button>
+          </div>
+
+          <!-- 属性フィルター -->
+          <div class="inline-flex rounded-xl bg-slate-900/90 p-1 border border-slate-800 gap-1">
+            <button id="filter-all" onclick="setFilter('all')"
+              class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-white transition">
+              すべて (60)
+            </button>
+            <button id="filter-jp" onclick="setFilter('jp')"
+              class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+              🇯🇵 日本企業 (19)
+            </button>
+            <button id="filter-picks" onclick="setFilter('picks')"
+              class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+              ⛏️ ツルハシ・インフラ
+            </button>
+          </div>
+
+          <!-- 検索インプット -->
+          <div class="relative flex-1 sm:flex-initial min-w-[170px] sm:w-52">
+            <input id="search-input" type="text" placeholder="企業名・技術・製品で検索..."
+              oninput="handleSearch(this.value)"
+              class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 transition" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M16.65 10.5a6.15 6.15 0 11-12.3 0 6.15 6.15 0 0112.3 0z" />
+            </svg>
+            <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2 top-1.5 text-slate-400 hover:text-white text-xs">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作ガイド＆凡例バー -->
+      <div class="mt-2.5 pt-2 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div id="guide-layers" class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>💡 <strong class="text-slate-200">カードをタップ</strong>：関連線アニメ表示（再タップ/背景タップで解除）</span>
+          <span>📄 <strong class="text-slate-200">「詳細」ボタン（またはダブルクリック）</strong>：事業解説・規模を表示</span>
+        </div>
+        <div id="guide-bubbles" class="hidden flex-wrap items-center gap-x-4 gap-y-1">
+          <span>⭕ <strong class="text-slate-200">円の面積</strong>が時価総額・評価額に数学的に比例（クリックで詳細表示）</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-4 h-0.5 bg-sky-400 inline-block"></span> 供給・取引網
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-4 h-0.5 bg-amber-400 inline-block"></span> 資本提携・出資
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <span class="px-1.5 py-0.2 rounded bg-rose-500/20 border border-rose-500/50 text-rose-300 text-[10px] font-bold">🇯🇵</span> 日本企業
+          </span>
+          <button id="btn-reset-selection" onclick="clearSelection()"
+            class="hidden px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 hover:bg-sky-500/30 font-semibold transition">
+            選択解除 ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ領域 -->
+  <main id="main-container" class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 relative">
+
+    <!-- ビュー1: 5層エコシステム構造 -->
+    <section id="view-layers" class="relative">
+      <!-- 関連線を描画するSVGオーバーレイ -->
+      <svg id="connections-svg" class="absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
+
+      <!-- 5つのレイヤーコンテナ（JSで第5層→第1層の順に生成） -->
+      <div id="layers-wrapper" class="space-y-4 relative z-10"></div>
+    </section>
+
+    <!-- ビュー2: 規模比較（面積比例バブル） -->
+    <section id="view-bubbles" class="hidden">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 sm:p-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">時価総額・評価額 面積比例バブル比較（全60社）</h2>
+            <p class="text-xs text-slate-400">円の面積 ＝ 企業規模（半径 ∝ √時価総額）。メガテックの資本力とツルハシ企業のサイズ感を直感的に比較できます。</p>
+          </div>
+          <!-- レイヤー色凡例 -->
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>5層: アプリ
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30">
+              <span class="w-2 h-2 rounded-full bg-violet-400"></span>4層: 基盤モデル
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>3層: AI開発基盤
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>2層: DC・電力冷却
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>1層: 半導体・装置素材
+            </span>
+          </div>
+        </div>
+
+        <!-- バブル描画キャンバス（SVG） -->
+        <div id="bubble-canvas-wrap" class="w-full overflow-hidden rounded-xl bg-slate-950/90 border border-slate-800/80 relative">
+          <svg id="bubble-svg" class="w-full block"></svg>
+          <!-- ホバーツールチップ -->
+          <div id="bubble-tooltip" class="hidden pointer-events-none fixed z-50 bg-slate-900/95 backdrop-blur border border-slate-700 rounded-xl px-3 py-2 shadow-2xl text-xs max-w-xs"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右スライドイン詳細ドロワー -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-40 transition-opacity"></div>
+  <aside id="detail-drawer"
+    class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-slate-950 border-l border-slate-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- ドロワーヘッダー -->
+    <div class="p-4 sm:p-5 border-b border-slate-800 flex items-start justify-between gap-3 bg-slate-900/60">
+      <div>
+        <div id="drawer-badges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
+        <h2 id="drawer-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug">企業名</h2>
+        <p id="drawer-en-name" class="text-xs text-slate-400 font-medium mt-0.5">English Name</p>
+      </div>
+      <button onclick="closeDrawer()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition" aria-label="閉じる">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- ドロワーコンテンツ -->
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 text-sm">
+      <!-- 規模＆レイヤー指標 -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">企業規模（時価総額/評価額目安）</div>
+          <div id="drawer-cap" class="text-base font-extrabold text-sky-400 mt-0.5">-</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">エコシステム上の役割</div>
+          <div id="drawer-role-short" class="text-xs font-bold text-amber-300 mt-1 leading-snug">-</div>
+        </div>
+      </div>
+
+      <!-- 事業解説 -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">事業内容・AI時代における急所</h3>
+        <p id="drawer-desc" class="text-slate-200 leading-relaxed text-[13px] bg-slate-900/50 border border-slate-800/80 rounded-xl p-3.5"></p>
+      </div>
+
+      <!-- 主要製品・キーワード -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">主力製品・技術キーワード</h3>
+        <div id="drawer-products" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- サプライチェーン・資本提携リンク -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">サプライチェーン・資本提携ネットワーク</h3>
+        <div id="drawer-connections" class="space-y-2"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- フッター -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/80 py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
+    <p>AIエコシステム＆ツルハシ企業マップ（2026年12月版）｜全60社・日本企業19社収録</p>
+    <p class="mt-1 text-[11px]">※時価総額・未上場評価額は産業構造比較のための概算目安です。投資助言を目的としたものではありません。</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // レイヤー定義（第5層〜第1層）
+    // =========================================================================
+    const LAYERS = [
+      {
+        id: 5,
+        name: "第5層：アプリケーション（採掘された金を使う層）",
+        shortName: "5層：アプリケーション",
+        subtitle: "業務特化SaaS・AIエージェント・検索・クリエイティブ",
+        accent: "emerald",
+        borderClass: "border-emerald-500/30",
+        bgClass: "bg-emerald-950/15",
+        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        hex: "#10b981",
+        isPicks: false
+      },
+      {
+        id: 4,
+        name: "第4層：基盤モデル・LLM（金を掘る主役）",
+        shortName: "4層：基盤モデル・LLM",
+        subtitle: "汎用大規模言語モデル・マルチモーダルAI・推論モデル",
+        accent: "violet",
+        borderClass: "border-violet-500/30",
+        bgClass: "bg-violet-950/15",
+        badgeClass: "bg-violet-500/20 text-violet-300 border-violet-500/40",
+        hex: "#8b5cf6",
+        isPicks: false
+      },
+      {
+        id: 3,
+        name: "第3層：AIインフラ・開発ツール（ソフトのツルハシ）",
+        shortName: "3層：AI開発・データ基盤",
+        subtitle: "データ基盤・ベクトルDB・MLOps・強化学習データ・監視",
+        accent: "cyan",
+        borderClass: "border-cyan-500/30",
+        bgClass: "bg-cyan-950/15",
+        badgeClass: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+        hex: "#06b6d4",
+        isPicks: true
+      },
+      {
+        id: 2,
+        name: "第2層：クラウド・データセンター・電力/冷却（採掘場とインフラ）",
+        shortName: "2層：クラウド・DC・電力冷却",
+        subtitle: "ハイパースケーラー・GPUクラウド・光ファイバー・水冷・原子力電力",
+        accent: "sky",
+        borderClass: "border-sky-500/35",
+        bgClass: "bg-sky-950/20",
+        badgeClass: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+        hex: "#0ea5e9",
+        isPicks: true
+      },
+      {
+        id: 1,
+        name: "第1層：半導体・製造装置・素材（ハードウェアのツルハシ・シャベル）",
+        shortName: "1層：半導体・製造装置・素材",
+        subtitle: "AIチップ設計・ファウンドリ・EUV露光・検査装置・ウエハ・絶縁フィルム",
+        accent: "amber",
+        borderClass: "border-amber-500/40",
+        bgClass: "bg-amber-950/20",
+        badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        hex: "#f59e0b",
+        isPicks: true
+      }
+    ];
+
+    // =========================================================================
+    // 全60社マスターデータ（日本企業19社を含む）
+    // marketCapB: 時価総額または評価額（10億ドル = Billion USD 換算目安）
+    // =========================================================================
+    const COMPANIES = [
+      // ----------------- 第5層：アプリケーション (9社 / うち日本2社) -----------------
+      {
+        id: "salesforce",
+        name: "Salesforce",
+        enName: "Salesforce, Inc.",
+        layer: 5,
+        isJP: false,
+        marketCapB: 320,
+        capDisplay: "約$320B（約48兆円）",
+        roleShort: "自律型AIエージェント基盤「Agentforce」",
+        products: ["Agentforce", "Einstein AI", "Slack AI", "Data Cloud"],
+        desc: "世界最大のCRM（顧客管理）プラットフォーム上に、人間の指示を待たずに顧客対応や営業支援を自律的に実行するAIエージェント「Agentforce」を展開。エンタープライズAIアプリ化の筆頭格。",
+        connections: [
+          { target: "anthropic", type: "partner", label: "基盤モデル採用・提携" },
+          { target: "aws", type: "supply", label: "クラウド基盤連携" }
+        ]
+      },
+      {
+        id: "palantir",
+        name: "Palantir",
+        enName: "Palantir Technologies Inc.",
+        layer: 5,
+        isJP: false,
+        marketCapB: 210,
+        capDisplay: "約$210B（約31.5兆円）",
+        roleShort: "防衛・大企業向けAIオペレーティングシステム",
+        products: ["AIP (Artificial Intelligence Platform)", "Foundry", "Gotham"],
+        desc: "企業の複雑な社内データや軍事インテリジェンスとLLMを安全に結びつけ、現場の意思決定を自動化する「AIP」が急成長。AIソフトウェア実装領域で圧倒的存在感を放つ。",
+        connections: [
+          { target: "anthropic", type: "partner", label: "国防向けClaude統合" },
+          { target: "azure", type: "partner", label: "政府向けクラウド連携" }
+        ]
+      },
+      {
+        id: "servicenow",
+        name: "ServiceNow",
+        enName: "ServiceNow, Inc.",
+        layer: 5,
+        isJP: false,
+        marketCapB: 205,
+        capDisplay: "約$205B（約30.7兆円）",
+        roleShort: "大企業のIT・業務ワークフロー自動化",
+        products: ["Now Assist", "AI Agents", "Workflow Automation"],
+        desc: "大企業の社内ITヘルプデスクや人事・総務ワークフローに生成AIを組み込み、定型業務の自動処理を加速。既存顧客へのAIアップセルで高い収益性を誇る。",
+        connections: [
+          { target: "nvidia", type: "partner", label: "企業向けAIエージェント共同開発" }
+        ]
+      },
+      {
+        id: "adobe",
+        name: "Adobe",
+        enName: "Adobe Inc.",
+        layer: 5,
+        isJP: false,
+        marketCapB: 200,
+        capDisplay: "約$200B（約30兆円）",
+        roleShort: "著作権クリーンなクリエイティブ生成AI",
+        products: ["Adobe Firefly", "Photoshop Generative Fill", "Premiere AI"],
+        desc: "著作権処理済みのライセンス画像のみで学習した独自生成AI「Firefly」をPhotoshopやPremiereに統合。企業が法務リスクなく商用利用できるクリエイティブAIを実現。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "GPUクラウド推論基盤" }
+        ]
+      },
+      {
+        id: "duolingo",
+        name: "Duolingo",
+        enName: "Duolingo, Inc.",
+        layer: 5,
+        isJP: false,
+        marketCapB: 16,
+        capDisplay: "約$16B（約2.4兆円）",
+        roleShort: "AIパーソナル家庭教師のB2C成功例",
+        products: ["Duolingo Max", "Lilyビデオ通話AI", "ロールプレイ機能"],
+        desc: "GPT-4世代以降のLLMを活用し、AIキャラクターとリアルタイムで英会話練習ができる「Duolingo Max」を展開。AIを一般消費者向けサブスク課金に直結させた代表例。",
+        connections: [
+          { target: "openai", type: "supply", label: "会話AIエンジンにGPT採用" }
+        ]
+      },
+      {
+        id: "perplexity",
+        name: "Perplexity",
+        enName: "Perplexity AI, Inc.",
+        layer: 5,
+        isJP: false,
+        marketCapB: 14,
+        capDisplay: "約$14B（未上場・約2.1兆円）",
+        roleShort: "次世代対話型AI検索エンジン",
+        products: ["Perplexity Pro", "Deep Research", "Sonar API"],
+        desc: "従来のリンク一覧型検索ではなく、出典URLを明記しながら質問に直接回答を要約するAI検索エンジンで急拡大。Google検索の牙城に挑む新興勢力。",
+        connections: [
+          { target: "openai", type: "supply", label: "推論API利用" },
+          { target: "anthropic", type: "supply", label: "Claudeモデル利用" },
+          { target: "nvidia", type: "partner", label: "出資・推論最適化" }
+        ]
+      },
+      {
+        id: "harvey",
+        name: "Harvey",
+        enName: "Harvey AI",
+        layer: 5,
+        isJP: false,
+        marketCapB: 5,
+        capDisplay: "約$5B（未上場・約7,500億円）",
+        roleShort: "大手法律事務所・法務特化型AI",
+        products: ["Harvey Legal AI", "契約書レビュー自動化", "判例リサーチ"],
+        desc: "世界中の大手法律事務所や大企業法務部に導入されるリーガルAIのトップスタートアップ。OpenAI Startup Fundも出資するバーティカル（業界特化）AIの成功モデル。",
+        connections: [
+          { target: "openai", type: "partner", label: "出資・法務特化モデル共同開発" }
+        ]
+      },
+      {
+        id: "pfn",
+        name: "Preferred Networks",
+        enName: "Preferred Networks, Inc. (PFN)",
+        layer: 5,
+        isJP: true,
+        marketCapB: 2.5,
+        capDisplay: "約$2.5B（未上場・約3,700億円）",
+        roleShort: "🇯🇵 産業用AI実装＋独自AIチップ「MN-Core」",
+        products: ["PLaMo（国産LLM）", "MN-Coreチップ", "創薬・材料探索AI"],
+        desc: "日本の深層学習のパイオニア。製造業・創薬・ロボティクス向けの産業AIソリューションに加え、独自開発の省電力AIチップ「MN-Core」と国産LLM「PLaMo」を手掛ける。",
+        connections: [
+          { target: "sakura", type: "supply", label: "計算基盤インフラ連携" },
+          { target: "tsmc", type: "supply", label: "MN-Core半導体製造委託" }
+        ]
+      },
+      {
+        id: "sakana",
+        name: "Sakana AI",
+        enName: "Sakana AI Inc.",
+        layer: 5,
+        isJP: true,
+        marketCapB: 2.0,
+        capDisplay: "約$2.0B（未上場・約3,000億円）",
+        roleShort: "🇯🇵 進化的モデルマージ・AIサイエンティスト",
+        products: ["進化的モデルマージ", "The AI Scientist", "日本語特化モデル群"],
+        desc: "Google出身の研究者らが東京で創業。複数の既存モデルを掛け合わせて低コストで高性能AIを生み出す「進化的モデルマージ」や科学研究を自動化するAIで世界から注目。",
+        connections: [
+          { target: "nvidia", type: "partner", label: "戦略的出資・研究連携" }
+        ]
+      },
+
+      // ----------------- 第4層：基盤モデル・LLM (8社 / うち日本1社) -----------------
+      {
+        id: "google_dm",
+        name: "Google / DeepMind",
+        enName: "Alphabet Inc. / Google DeepMind",
+        layer: 4,
+        isJP: false,
+        marketCapB: 2450,
+        capDisplay: "約$2,450B（約367兆円）",
+        roleShort: "マルチモーダルAI「Gemini」＆独自TPU保有",
+        products: ["Gemini 2.0 / 3", "AlphaFold", "Veo（動画生成）", "Gemma"],
+        desc: "Transformer論文の生みの親。基盤モデル「Gemini」からノーベル化学賞に輝いたタンパク質構造予測「AlphaFold」、自社AI半導体「TPU」まで全層を垂直統合する巨人。",
+        connections: [
+          { target: "gcp", type: "partner", label: "自社クラウド統合" },
+          { target: "broadcom", type: "supply", label: "TPUチップ共同設計" },
+          { target: "anthropic", type: "partner", label: "巨額出資・提携" }
+        ]
+      },
+      {
+        id: "meta_ai",
+        name: "Meta AI",
+        enName: "Meta Platforms, Inc.",
+        layer: 4,
+        isJP: false,
+        marketCapB: 1650,
+        capDisplay: "約$1,650B（約247兆円）",
+        roleShort: "オープンウェイトLLM「Llama」の盟主",
+        products: ["Llama 3 / Llama 4", "Meta AI", "PyTorch", "MTIAチップ"],
+        desc: "高性能モデル「Llama」シリーズをオープンウェイトで公開し、世界中の開発者・企業の標準基盤を構築。数十万基規模のNVIDIA GPUを保有し広告収益も急拡大。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "超大規模GPUクラスター調達" },
+          { target: "scaleai", type: "supply", label: "強化学習データ委託" },
+          { target: "huggingface", type: "partner", label: "Llamaモデル公開ハブ" }
+        ]
+      },
+      {
+        id: "openai",
+        name: "OpenAI",
+        enName: "OpenAI, Inc.",
+        layer: 4,
+        isJP: false,
+        marketCapB: 300,
+        capDisplay: "約$300B（未上場・約45兆円）",
+        roleShort: "生成AIブームの火付け役・推論モデル先駆者",
+        products: ["ChatGPT", "GPTシリーズ", "o1 / o3推論モデル", "Sora"],
+        desc: "ChatGPTで世界を一変させた基盤モデルの筆頭企業。思考連鎖を行う推論モデルや動画生成AI「Sora」を牽引し、MicrosoftやOracleと超巨大計算基盤を構築。",
+        connections: [
+          { target: "azure", type: "partner", label: "巨額出資・戦略的クラウド提携" },
+          { target: "nvidia", type: "supply", label: "最新GPU優先供給" },
+          { target: "scaleai", type: "supply", label: "RLHF学習データ調達" }
+        ]
+      },
+      {
+        id: "anthropic",
+        name: "Anthropic",
+        enName: "Anthropic PBC",
+        layer: 4,
+        isJP: false,
+        marketCapB: 65,
+        capDisplay: "約$65B（未上場・約9.7兆円）",
+        roleShort: "コーディング・企業利用で絶大な支持「Claude」",
+        products: ["Claude 3.5 / 3.7 Sonnet", "Claude Code", "Computer Use"],
+        desc: "OpenAI出身者が創業。自然な文章力と卓越したプログラミング能力、PC操作エージェント機能を持つ「Claude」シリーズで開発者・大企業から絶大な信頼を獲得。",
+        connections: [
+          { target: "aws", type: "partner", label: "巨額出資・主要クラウド" },
+          { target: "google_dm", type: "partner", label: "資本提携・TPU利用" }
+        ]
+      },
+      {
+        id: "xai",
+        name: "xAI",
+        enName: "xAI Corp.",
+        layer: 4,
+        isJP: false,
+        marketCapB: 55,
+        capDisplay: "約$55B（未上場・約8.2兆円）",
+        roleShort: "世界最大級GPUスパコン「Colossus」保有",
+        products: ["Grokシリーズ", "Colossusスパコン（20万基GPU）"],
+        desc: "イーロン・マスク氏が率いるAI企業。X（旧Twitter）のリアルタイムデータと、記録的スピードで構築した20万基規模のNVIDIA GPUクラスター「Colossus」を武器に急追。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "20万基規模GPU調達" },
+          { target: "supermicro", type: "supply", label: "液冷サーバーラック構築" }
+        ]
+      },
+      {
+        id: "mistral",
+        name: "Mistral AI",
+        enName: "Mistral AI SAS",
+        layer: 4,
+        isJP: false,
+        marketCapB: 7,
+        capDisplay: "約$7B（未上場・約1兆円）",
+        roleShort: "欧州を代表する高効率・軽量LLMの旗手",
+        products: ["Mistral Large", "Mixtral (MoE)", "Codestral"],
+        desc: "フランス・パリ発の欧州トップAIスタートアップ。少ない計算量で高い性能を出すMoE（専門家混合）モデルに強みを持ち、欧州のAI主権を象徴する存在。",
+        connections: [
+          { target: "azure", type: "partner", label: "出資・クラウド配信提携" },
+          { target: "huggingface", type: "partner", label: "オープンモデル配布" }
+        ]
+      },
+      {
+        id: "cohere",
+        name: "Cohere",
+        enName: "Cohere Inc.",
+        layer: 4,
+        isJP: false,
+        marketCapB: 6,
+        capDisplay: "約$6B（未上場・約9,000億円）",
+        roleShort: "企業向けプライベート導入・RAG検索特化LLM",
+        products: ["Command R+", "Embed（検索埋め込み）", "Rerank"],
+        desc: "カナダ・トロント発。消費者向けチャットではなく、大企業の閉域網やクラウド環境で社内検索（RAG）と業務自動化を行うエンタープライズ特化型モデルに強み。",
+        connections: [
+          { target: "nvidia", type: "partner", label: "戦略的出資" },
+          { target: "aws", type: "supply", label: "Bedrock基盤提供" }
+        ]
+      },
+      {
+        id: "cyberagent",
+        name: "サイバーエージェント",
+        enName: "CyberAgent, Inc.",
+        layer: 4,
+        isJP: true,
+        marketCapB: 4.5,
+        capDisplay: "約$4.5B（約6,700億円）",
+        roleShort: "🇯🇵 国産日本語LLM開発＆広告クリエイティブAI",
+        products: ["CyberAgentLM（日本語LLM）", "極予測AI", "AIオペレーション"],
+        desc: "日本企業の中でも早期に大規模GPU計算基盤を構築し、商用利用可能な高性能日本語LLMを複数公開。広告効果予測AI「極予測AI」で実ビジネス収益化も実現。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "DGX H100等計算基盤調達" }
+        ]
+      },
+
+      // ----------------- 第3層：AIインフラ・開発ツール (9社) -----------------
+      {
+        id: "databricks",
+        name: "Databricks",
+        enName: "Databricks, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 62,
+        capDisplay: "約$62B（未上場・約9.3兆円）",
+        roleShort: "企業データ統合＆独自AIモデル構築基盤",
+        products: ["Data Intelligence Platform", "Mosaic AI", "Lakehouse"],
+        desc: "企業が保有する膨大な非構造化データを統合し、自社専用の生成AIモデルを構築・ファインチューニング・評価できるデータ＆AI基盤の巨人。",
+        connections: [
+          { target: "nvidia", type: "partner", label: "AI推論・学習高速化協業" },
+          { target: "aws", type: "supply", label: "クラウドデータ基盤連携" }
+        ]
+      },
+      {
+        id: "snowflake",
+        name: "Snowflake",
+        enName: "Snowflake Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 58,
+        capDisplay: "約$58B（約8.7兆円）",
+        roleShort: "クラウドデータウェアハウス＆Cortex AI",
+        products: ["AI Data Cloud", "Snowflake Cortex", "Arctic LLM"],
+        desc: "大企業の基幹データが格納されるクラウドデータ基盤。「データを移動させずに、データがある場所で安全にLLMを動かす」Cortex AIにより企業のAI活用を支える。",
+        connections: [
+          { target: "anthropic", type: "partner", label: "CortexへのClaude統合" },
+          { target: "nvidia", type: "partner", label: "NeMo連携" }
+        ]
+      },
+      {
+        id: "datadog",
+        name: "Datadog",
+        enName: "Datadog, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 52,
+        capDisplay: "約$52B（約7.8兆円）",
+        roleShort: "クラウド＆LLM稼働監視（オブザーバビリティ）",
+        products: ["LLM Observability", "GPU Monitoring", "Cloud APM"],
+        desc: "AIサービスやGPUクラスターの遅延、トークン消費量、ハルシネーション（誤回答）の発生状況をリアルタイム監視する、AI運用時代の必須モニタリングツール。",
+        connections: [
+          { target: "aws", type: "supply", label: "クラウド監視連携" },
+          { target: "openai", type: "supply", label: "API利用状況監視対応" }
+        ]
+      },
+      {
+        id: "scaleai",
+        name: "Scale AI",
+        enName: "Scale AI, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 16,
+        capDisplay: "約$16B（未上場・約2.4兆円）",
+        roleShort: "AIモデルの「学習データ・強化学習」の要",
+        products: ["RLHF（人間によるフィードバック）", "SEAL評価基盤", "Data Engine"],
+        desc: "AIモデルを賢くするために不可欠な高品質データの作成や、博士号レベルの専門家による回答評価（RLHF）を一手に担う、まさに「AI時代のツルハシ」企業。",
+        connections: [
+          { target: "openai", type: "supply", label: "モデル学習・評価データ提供" },
+          { target: "meta_ai", type: "supply", label: "Llama学習データ提供" }
+        ]
+      },
+      {
+        id: "huggingface",
+        name: "Hugging Face",
+        enName: "Hugging Face, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 5.5,
+        capDisplay: "約$5.5B（未上場・約8,200億円）",
+        roleShort: "オープンソースAIの「GitHub」",
+        products: ["Transformersライブラリ", "Model Hub", "Datasets"],
+        desc: "世界中のAI開発者がオープンモデルやデータセットを共有・ダウンロードする中心地。100万以上のモデルが公開されており、AI開発の事実上の標準インフラ。",
+        connections: [
+          { target: "meta_ai", type: "partner", label: "Llama公式公開プラットフォーム" },
+          { target: "nvidia", type: "partner", label: "推論最適化ツール連携" }
+        ]
+      },
+      {
+        id: "weights_biases",
+        name: "Weights & Biases",
+        enName: "Weights & Biases, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 1.5,
+        capDisplay: "約$1.5B（未上場・約2,200億円）",
+        roleShort: "AIモデル学習の実験管理・MLOps標準",
+        products: ["W&B Models", "W&B Weave（LLM評価）"],
+        desc: "OpenAI、Anthropic、トヨタなど世界中のAI開発チームがモデル学習のパラメータや精度推移を記録・比較するために使う実験管理（MLOps）のデファクトスタンダード。",
+        connections: [
+          { target: "openai", type: "supply", label: "開発チームの実験管理基盤" }
+        ]
+      },
+      {
+        id: "anyscale",
+        name: "Anyscale",
+        enName: "Anyscale, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 1.2,
+        capDisplay: "約$1.2B（未上場・約1,800億円）",
+        roleShort: "分散AI計算フレームワーク「Ray」開発元",
+        products: ["Ray（分散処理基盤）", "Anyscale Platform"],
+        desc: "数千〜数万個のGPUにAIの学習・推論処理を効率よく分散させるオープンソース基盤「Ray」の開発元。OpenAIのChatGPT学習基盤にも採用された重要インフラ。",
+        connections: [
+          { target: "openai", type: "supply", label: "大規模分散学習基盤「Ray」" }
+        ]
+      },
+      {
+        id: "pinecone",
+        name: "Pinecone",
+        enName: "Pinecone Systems, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 1.0,
+        capDisplay: "約$1.0B（未上場・約1,500億円）",
+        roleShort: "AIの長期記憶を担うベクトルデータベース",
+        products: ["Pinecone Serverless", "Vector Database"],
+        desc: "社内文書や画像などの情報を数値ベクトルに変換して高速検索する「ベクトルDB」の専業リーダー。AIに社内知識を参照させるRAGシステムの要。",
+        connections: [
+          { target: "aws", type: "supply", label: "サーバーレスDB基盤稼働" }
+        ]
+      },
+      {
+        id: "langchain",
+        name: "LangChain",
+        enName: "LangChain, Inc.",
+        layer: 3,
+        isJP: false,
+        marketCapB: 0.8,
+        capDisplay: "約$0.8B（未上場・約1,200億円）",
+        roleShort: "AIエージェント・アプリ開発フレームワーク",
+        products: ["LangChain", "LangGraph", "LangSmith"],
+        desc: "LLMと外部データベース・APIを繋ぎ合わせて自律型AIエージェントを構築するための最も普及している開発フレームワーク。",
+        connections: [
+          { target: "openai", type: "supply", label: "LLMオーケストレーション連携" },
+          { target: "anthropic", type: "supply", label: "Claudeエージェント連携" }
+        ]
+      },
+
+      // ----------------- 第2層：クラウド・DC・電力/冷却 (15社 / うち日本5社) -----------------
+      {
+        id: "azure",
+        name: "Microsoft Azure",
+        enName: "Microsoft Corporation",
+        layer: 2,
+        isJP: false,
+        marketCapB: 3350,
+        capDisplay: "約$3,350B（約502兆円）",
+        roleShort: "OpenAI独占クラウド＆Copilot全社展開",
+        products: ["Azure OpenAI Service", "Microsoft 365 Copilot", "Maia 100チップ"],
+        desc: "OpenAIへの巨額出資により企業向け生成AIクラウドで先行。自社AIチップ「Maia」の開発や原子力発電所からの電力調達契約など、インフラ投資でも業界をリード。",
+        connections: [
+          { target: "openai", type: "partner", label: "最大株主・独占クラウド基盤" },
+          { target: "nvidia", type: "supply", label: "GPU最大手顧客の1社" },
+          { target: "constellation", type: "supply", label: "スリーマイル島原発電力契約" },
+          { target: "coreweave", type: "supply", label: "GPU計算リソース調達" }
+        ]
+      },
+      {
+        id: "aws",
+        name: "AWS (Amazon)",
+        enName: "Amazon.com, Inc.",
+        layer: 2,
+        isJP: false,
+        marketCapB: 2300,
+        capDisplay: "約$2,300B（約345兆円）",
+        roleShort: "世界最大クラウド＆自社AIチップTrainium",
+        products: ["Amazon Bedrock", "Trainium2 / Inferentia", "SageMaker"],
+        desc: "世界最大のクラウドシェアを背景に、複数モデルを選べる「Bedrock」を展開。NVIDIA製GPUの導入と同時に自社製AI半導体「Trainium」を大規模展開しコスト競争力を強化。",
+        connections: [
+          { target: "anthropic", type: "partner", label: "巨額出資・優先クラウド" },
+          { target: "nvidia", type: "supply", label: "Blackwellシステム導入" },
+          { target: "fujikura", type: "supply", label: "DC向け高密度光ファイバー調達" }
+        ]
+      },
+      {
+        id: "gcp",
+        name: "Google Cloud",
+        enName: "Alphabet Inc. (Cloud)",
+        layer: 2,
+        isJP: false,
+        marketCapB: 650,
+        capDisplay: "約$650B相当（GCP事業価値評価）",
+        roleShort: "TPUポッド＆Vertex AIによるAIクラウド",
+        products: ["Vertex AI", "Cloud TPU v5p / Trillium", "AI Hypercomputer"],
+        desc: "Google独自のAI半導体「TPU」を数千個単位で高速接続したスーパーコンピュータ環境を外部企業やAIスタートアップに提供し急成長。",
+        connections: [
+          { target: "google_dm", type: "partner", label: "Gemini学習・推論基盤" },
+          { target: "anthropic", type: "supply", label: "TPU計算基盤を提供" }
+        ]
+      },
+      {
+        id: "eaton",
+        name: "Eaton",
+        enName: "Eaton Corporation plc",
+        layer: 2,
+        isJP: false,
+        marketCapB: 145,
+        capDisplay: "約$145B（約21.7兆円）",
+        roleShort: "データセンター受配電・無停電電源の巨人",
+        products: ["データセンター配電盤", "大型UPS（無停電電源）", "変圧器"],
+        desc: "AIデータセンターの最大ボトルネックである「大電力の安定供給・変圧」を担う電力管理機器の巨人。データセンター建設ラッシュに伴い受注残が過去最高水準で推移。",
+        connections: [
+          { target: "azure", type: "supply", label: "DC向け電力インフラ供給" },
+          { target: "aws", type: "supply", label: "DC向け受配電設備供給" }
+        ]
+      },
+      {
+        id: "equinix",
+        name: "Equinix",
+        enName: "Equinix, Inc.",
+        layer: 2,
+        isJP: false,
+        marketCapB: 92,
+        capDisplay: "約$92B（約13.8兆円）",
+        roleShort: "世界最大の相互接続データセンターREIT",
+        products: ["IBXデータセンター", "Equinix Fabric（プライベートAI接続）"],
+        desc: "世界30カ国以上に260以上のデータセンターを展開。企業が社内データをクラウド上のAIモデルと低遅延・閉域網で安全に接続するためのハブ拠点を提供。",
+        connections: [
+          { target: "nvidia", type: "partner", label: "プライベートAI基盤構築提携" }
+        ]
+      },
+      {
+        id: "constellation",
+        name: "Constellation Energy",
+        enName: "Constellation Energy Corp.",
+        layer: 2,
+        isJP: false,
+        marketCapB: 85,
+        capDisplay: "約$85B（約12.7兆円）",
+        roleShort: "米国最大の原子力発電事業者・AI電力の要",
+        products: ["24時間カーボンフリー原子力電力", "PPA長期電力供給契約"],
+        desc: "米国最大の原子力発電保有企業。24時間365日安定した無炭素電力を求めるAIデータセンター需要を受け、Microsoftとスリーマイル島原発の再稼働・20年電力供給契約を締結。",
+        connections: [
+          { target: "azure", type: "supply", label: "原子力発電による20年電力供給" }
+        ]
+      },
+      {
+        id: "digital_realty",
+        name: "Digital Realty",
+        enName: "Digital Realty Trust, Inc.",
+        layer: 2,
+        isJP: false,
+        marketCapB: 60,
+        capDisplay: "約$60B（約9兆円）",
+        roleShort: "ハイパースケーラー向け超大型DC不動産",
+        products: ["PlatformDIGITAL", "高電力密度AIデータセンター"],
+        desc: "クラウド巨人向けに超大型データセンター施設を開発・賃貸する世界大手REIT。高発熱なAIサーバーに対応した高電力・液冷対応施設の供給を拡大。",
+        connections: [
+          { target: "aws", type: "supply", label: "ハイパースケールDC施設提供" }
+        ]
+      },
+      {
+        id: "vertiv",
+        name: "Vertiv",
+        enName: "Vertiv Holdings Co",
+        layer: 2,
+        isJP: false,
+        marketCapB: 52,
+        capDisplay: "約$52B（約7.8兆円）",
+        roleShort: "AIデータセンター冷却（液冷）・電源の代表格",
+        products: ["CoolChip液冷システム", "Liebert冷却装置", "DC電源管理"],
+        desc: "従来の空冷では冷やしきれない最新GPUサーバー向けの「液体冷却（リキッドクーリング）」と電力管理のトップ企業。NVIDIAと次世代データセンター冷却設計で協業。",
+        connections: [
+          { target: "nvidia", type: "partner", label: "次世代DC冷却リファレンス設計" }
+        ]
+      },
+      {
+        id: "coreweave",
+        name: "CoreWeave",
+        enName: "CoreWeave, Inc.",
+        layer: 2,
+        isJP: false,
+        marketCapB: 45,
+        capDisplay: "約$45B（約6.7兆円）",
+        roleShort: "AI特化型GPUクラウドの急成長リーダー",
+        products: ["大規模NVIDIA GPUクラスター", "AI特化ベアメタルクラウド"],
+        desc: "汎用クラウドではなくAI計算専用に設計されたデータセンターを運営。NVIDIAから出資と最新GPUの優先供給を受け、MicrosoftやOpenAIへ計算力を貸し出す。",
+        connections: [
+          { target: "nvidia", type: "partner", label: "出資＆最新GPU優先供給" },
+          { target: "azure", type: "supply", label: "大規模AI計算リソース提供" }
+        ]
+      },
+      {
+        id: "supermicro",
+        name: "Supermicro",
+        enName: "Super Micro Computer, Inc.",
+        layer: 2,
+        isJP: false,
+        marketCapB: 28,
+        capDisplay: "約$28B（約4.2兆円）",
+        roleShort: "AIサーバー＆直接液冷（DLC）ラック構築",
+        products: ["NVIDIA HGX/Blackwellサーバー", "DLC（直接液冷）ラック"],
+        desc: "NVIDIAの最新GPUを搭載したサーバーを誰よりも早く設計・量産するスピードに強み。データセンターの消費電力を大幅に削減する直接液冷（DLC）技術でも先行。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "GPUサーバー製品化パートナー" },
+          { target: "xai", type: "supply", label: "Colossusスパコン液冷ラック納入" },
+          { target: "nidec", type: "supply", label: "水冷モジュール（CDU）調達" }
+        ]
+      },
+      {
+        id: "ntt",
+        name: "NTT",
+        enName: "日本電信電話株式会社",
+        layer: 2,
+        isJP: true,
+        marketCapB: 95,
+        capDisplay: "約$95B（約14.2兆円）",
+        roleShort: "🇯🇵 次世代光電融合「IOWN」＆世界3位のDC網",
+        products: ["IOWN（光電融合技術）", "tsuzumi（軽量国産LLM）", "グローバルDC事業"],
+        desc: "AIデータセンターの深刻な電力消費問題を解決する切り札として、チップ間を電気ではなく光で繋ぐ次世代通信基盤「IOWN」を推進。世界第3位のデータセンター事業者でもある。",
+        connections: [
+          { target: "broadcom", type: "partner", label: "光電融合半導体デバイス協業" }
+        ]
+      },
+      {
+        id: "nidec",
+        name: "ニデック",
+        enName: "Nidec Corporation",
+        layer: 2,
+        isJP: true,
+        marketCapB: 26,
+        capDisplay: "約$26B（約3.9兆円）",
+        roleShort: "🇯🇵 AIサーバー向け水冷モジュール（CDU）急拡大",
+        products: ["AIサーバー用冷却水循環装置（CDU）", "精密冷却ファン"],
+        desc: "世界一の精密モーター技術を応用し、高発熱なAIサーバーを冷却する水冷モジュール（CDU）事業を急拡大。Supermicroと協業し生産能力を大幅増強中。",
+        connections: [
+          { target: "supermicro", type: "supply", label: "AIサーバー用水冷モジュール供給" }
+        ]
+      },
+      {
+        id: "fujikura",
+        name: "フジクラ",
+        enName: "Fujikura Ltd.",
+        layer: 2,
+        isJP: true,
+        marketCapB: 16,
+        capDisplay: "約$16B（約2.4兆円）",
+        roleShort: "🇯🇵 AIデータセンター向け超高密度光ファイバー",
+        products: ["SWR/WTC（超細径高密度光ケーブル）", "多心光コネクタ"],
+        desc: "AIデータセンター内で数万基のGPUを高速接続するための光配線需要が爆発。限られた配管スペースに大量のファイバーを通せる独自の細径高密度技術が米ハイパースケーラーに採用。",
+        connections: [
+          { target: "aws", type: "supply", label: "データセンター向け光ファイバー供給" },
+          { target: "azure", type: "supply", label: "データセンター向け光配線供給" }
+        ]
+      },
+      {
+        id: "furukawa",
+        name: "古河電気工業",
+        enName: "Furukawa Electric Co., Ltd.",
+        layer: 2,
+        isJP: true,
+        marketCapB: 4.5,
+        capDisplay: "約$4.5B（約6,700億円）",
+        roleShort: "🇯🇵 DC向け光通信部品＆サーバー冷却部品",
+        products: ["光ファイバーケーブル", "光源用レーザチップ", "ヒートパイプ冷却部品"],
+        desc: "データセンター間・サーバー間を繋ぐ光通信デバイスや超細径光ケーブルに加え、AIサーバーの熱を逃がす冷却部品（ヒートパイプ等）でもAIインフラ投資の恩恵を受ける。",
+        connections: [
+          { target: "gcp", type: "supply", label: "光通信デバイス・部品供給" }
+        ]
+      },
+      {
+        id: "sakura",
+        name: "さくらインターネット",
+        enName: "SAKURA internet Inc.",
+        layer: 2,
+        isJP: true,
+        marketCapB: 2.2,
+        capDisplay: "約$2.2B（約3,300億円）",
+        roleShort: "🇯🇵 日本のソブリンAI（国産GPUクラウド）中核",
+        products: ["高火力（NVIDIA H100/B200基盤）", "石狩データセンター", "ガバメントクラウド"],
+        desc: "経済産業省の支援を受け、再生可能エネルギー豊富な北海道・石狩データセンターに大規模GPU基盤を整備。海外クラウドに依存しない国産AI開発インフラの象徴。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "大規模GPU調達パートナー" },
+          { target: "pfn", type: "supply", label: "国産AI開発向け計算基盤提供" }
+        ]
+      },
+
+      // ----------------- 第1層：半導体・製造装置・素材 (23社 / うち日本11社) -----------------
+      {
+        id: "nvidia",
+        name: "NVIDIA",
+        enName: "NVIDIA Corporation",
+        layer: 1,
+        isJP: false,
+        marketCapB: 3500,
+        capDisplay: "約$3,500B（約525兆円）",
+        roleShort: "AI半導体の絶対王者（最大のツルハシ企業）",
+        products: ["Blackwell / Rubin GPU", "CUDAソフト基盤", "NVLink", "Spectrum-X"],
+        desc: "AI学習・推論向けGPUで世界シェア8〜9割を握る現代ゴールドラッシュ最大の勝者。ハードウェアだけでなく独自ソフト環境「CUDA」とネットワーク技術で鉄壁の参入障壁を築く。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "先端GPU・CoWoS製造委託" },
+          { target: "skhynix", type: "supply", label: "HBM広帯域メモリ最優先調達" },
+          { target: "advantest", type: "supply", label: "GPU向け半導体テスタ調達" },
+          { target: "ibiden", type: "supply", label: "AIチップ用ICパッケージ基板調達" }
+        ]
+      },
+      {
+        id: "tsmc",
+        name: "TSMC",
+        enName: "Taiwan Semiconductor Manufacturing Co.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 1050,
+        capDisplay: "約$1,050B（約157兆円）",
+        roleShort: "世界の最先端AIチップを一手に作るファウンドリ",
+        products: ["3nm / 2nm先端プロセス", "CoWoS先端パッケージング"],
+        desc: "NVIDIA、Apple、AMD、Google等の最先端AI半導体を独占的に受託製造。GPUとHBMメモリを統合する先端パッケージ技術「CoWoS」の供給能力が世界のAI生産量を左右する。",
+        connections: [
+          { target: "asml", type: "supply", label: "EUV露光装置を導入" },
+          { target: "tel", type: "supply", label: "前工程製造装置を導入" },
+          { target: "ajinomoto", type: "supply", label: "CoWoS用ABF絶縁フィルム調達" },
+          { target: "disco", type: "supply", label: "ウエハ切断・研削装置導入" }
+        ]
+      },
+      {
+        id: "broadcom",
+        name: "Broadcom",
+        enName: "Broadcom Inc.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 1020,
+        capDisplay: "約$1,020B（約153兆円）",
+        roleShort: "カスタムAIチップ(ASIC)＆高速通信半導体",
+        products: ["カスタムAI ASIC（Google TPU等）", "Tomahawkスイッチ半導体"],
+        desc: "Google、Meta、ByteDance等の巨大テック企業が自社専用に開発するカスタムAIチップ（ASIC）の共同設計でトップシェア。データセンター内の高速ネットワーク半導体でも不可欠。",
+        connections: [
+          { target: "google_dm", type: "supply", label: "TPU設計・製造パートナー" },
+          { target: "tsmc", type: "supply", label: "先端ASIC製造委託" }
+        ]
+      },
+      {
+        id: "samsung",
+        name: "Samsung Electronics",
+        enName: "Samsung Electronics Co., Ltd.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 340,
+        capDisplay: "約$340B（約51兆円）",
+        roleShort: "世界最大のメモリメーカー＆先端ファウンドリ",
+        products: ["HBM3E / HBM4", "大容量DDR5", "GAA 3nm/2nmファウンドリ"],
+        desc: "DRAM・NANDフラッシュメモリ世界最大手。AIサーバー向け広帯域メモリ（HBM）や大容量エンタープライズSSDの供給に加え、先端半導体受託製造も手掛ける総合巨人。",
+        connections: [
+          { target: "asml", type: "supply", label: "EUV露光装置調達" },
+          { target: "tel", type: "supply", label: "半導体製造装置調達" }
+        ]
+      },
+      {
+        id: "asml",
+        name: "ASML",
+        enName: "ASML Holding N.V.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 310,
+        capDisplay: "約$310B（約46.5兆円）",
+        roleShort: "EUV露光装置の世界100%独占メーカー",
+        products: ["EUV露光装置", "High-NA EUV（次世代機）"],
+        desc: "3nm・2nm世代の最先端AI半導体を製造するために不可欠な「EUV（極端紫外線）露光装置」を世界で唯一製造できるオランダ企業。AI半導体供給網の究極のボトルネック。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "最先端EUV露光装置納入" },
+          { target: "lasertec", type: "partner", label: "EUVマスク検査エコシステム連携" }
+        ]
+      },
+      {
+        id: "amd",
+        name: "AMD",
+        enName: "Advanced Micro Devices, Inc.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 220,
+        capDisplay: "約$220B（約33兆円）",
+        roleShort: "NVIDIAに対抗するデータセンターGPU・CPU大手",
+        products: ["Instinct MI325X / MI350 GPU", "EPYCサーバーCPU", "ROCm"],
+        desc: "AI推論・学習向けGPU「Instinct」シリーズでNVIDIAの強力な対抗馬としてクラウド各社に採用拡大。AIサーバーの頭脳となるCPU「EPYC」でも高いシェアを誇る。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "GPU/CPU製造委託" },
+          { target: "azure", type: "supply", label: "AzureへInstinct GPU供給" }
+        ]
+      },
+      {
+        id: "amat",
+        name: "Applied Materials",
+        enName: "Applied Materials, Inc.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 165,
+        capDisplay: "約$165B（約24.7兆円）",
+        roleShort: "世界最大の半導体製造装置メーカー（成膜・CMP）",
+        products: ["CVD/PVD成膜装置", "CMP平坦化装置", "GAA構造形成装置"],
+        desc: "半導体の微細化・3次元化に不可欠な成膜や表面平坦化（CMP）などの前工程製造装置で世界最大手。東京エレクトロン・ASMLと並ぶ製造装置御三家の筆頭。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "前工程製造装置を納入" },
+          { target: "samsung", type: "supply", label: "メモリ製造装置を納入" }
+        ]
+      },
+      {
+        id: "arm",
+        name: "ARM",
+        enName: "Arm Holdings plc",
+        layer: 1,
+        isJP: false,
+        marketCapB: 155,
+        capDisplay: "約$155B（約23.2兆円）",
+        roleShort: "省電力AIデータセンターCPU設計基盤",
+        products: ["Armv9アーキテクチャ", "Neoverse（DC向けCPU設計）"],
+        desc: "スマホCPUの標準であり、現在はAIデータセンターの電力消費を抑える高性能CPU（NVIDIA Grace、AWS Graviton、Google Axion等）の設計アーキテクチャとして急成長。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "Grace CPUアーキテクチャ提供" },
+          { target: "aws", type: "supply", label: "Graviton CPU設計基盤" }
+        ]
+      },
+      {
+        id: "skhynix",
+        name: "SK Hynix",
+        enName: "SK hynix Inc.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 130,
+        capDisplay: "約$130B（約19.5兆円）",
+        roleShort: "AI向け超高速メモリ「HBM」の世界首位",
+        products: ["HBM3E（12層積層）", "HBM4", "AI向け大容量DRAM"],
+        desc: "AI半導体の計算速度を引き出すために不可欠な広帯域メモリ「HBM」で世界トップシェア。NVIDIAの最新GPUにHBMを最優先供給する最重要パートナー。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "HBM3E/HBM4メモリ供給" },
+          { target: "advantest", type: "supply", label: "HBM向けメモリテスタ調達" },
+          { target: "disco", type: "supply", label: "HBM薄化グラインダ調達" }
+        ]
+      },
+      {
+        id: "micron",
+        name: "Micron Technology",
+        enName: "Micron Technology, Inc.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 118,
+        capDisplay: "約$118B（約17.7兆円）",
+        roleShort: "米国唯一の先端HBM・DRAM量産メーカー",
+        products: ["HBM3E", "省電力LPDDR5X", "広島工場先端DRAM"],
+        desc: "米国最大のメモリ半導体メーカー。低消費電力に優れたHBM3EでNVIDIA Blackwell世代に採用され、日本の広島工場でも最先端メモリの生産投資を加速している。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "HBM3Eメモリ供給" },
+          { target: "tel", type: "supply", label: "半導体製造装置調達" }
+        ]
+      },
+      {
+        id: "lam",
+        name: "Lam Research",
+        enName: "Lam Research Corporation",
+        layer: 1,
+        isJP: false,
+        marketCapB: 105,
+        capDisplay: "約$105B（約15.7兆円）",
+        roleShort: "エッチング装置の巨人（HBM積層製造の要）",
+        products: ["プラズマエッチング装置", "TSV（シリコン貫通電極）加工"],
+        desc: "メモリチップを何層にも垂直積層するHBM（広帯域メモリ）や3D NANDの製造に不可欠な深掘りエッチング技術で圧倒的強みを持つ米国装置大手。",
+        connections: [
+          { target: "skhynix", type: "supply", label: "HBM積層加工装置納入" },
+          { target: "micron", type: "supply", label: "メモリ製造装置納入" }
+        ]
+      },
+      {
+        id: "groq",
+        name: "Groq",
+        enName: "Groq, Inc.",
+        layer: 1,
+        isJP: false,
+        marketCapB: 3.5,
+        capDisplay: "約$3.5B（未上場・約5,200億円）",
+        roleShort: "爆速AI推論専用チップ「LPU」の風雲児",
+        products: ["LPU (Language Processing Unit)", "GroqCloud超高速推論"],
+        desc: "Google TPUの初期開発メンバーが創業。AIの「学習」ではなく「推論（回答生成）」のスピードに特化した独自チップLPUにより、驚異的な低遅延AI応答を実現。",
+        connections: [
+          { target: "samsung", type: "supply", label: "次世代LPUチップ製造委託" }
+        ]
+      },
+
+      // --- 第1層：日本企業 11社（世界シェアトップ級のツルハシ・シャベル群） ---
+      {
+        id: "tel",
+        name: "東京エレクトロン",
+        enName: "Tokyo Electron Limited (TEL)",
+        layer: 1,
+        isJP: true,
+        marketCapB: 85,
+        capDisplay: "約$85B（約12.7兆円）",
+        roleShort: "🇯🇵 日本最大の半導体製造装置メーカー",
+        products: ["コータ/デベロッパ（世界シェア約9割）", "エッチング", "成膜装置"],
+        desc: "EUV露光工程に不可欠な塗布・現像装置（コータ/デベロッパ）で世界シェア約90%を独占。AI半導体やHBMの生産増強の恩恵を直接受ける日本の筆頭ツルハシ企業。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "先端製造装置を納入" },
+          { target: "skhynix", type: "supply", label: "HBM製造装置を納入" },
+          { target: "micron", type: "supply", label: "メモリ製造装置を納入" }
+        ]
+      },
+      {
+        id: "shinetsu",
+        name: "信越化学工業",
+        enName: "Shin-Etsu Chemical Co., Ltd.",
+        layer: 1,
+        isJP: true,
+        marketCapB: 72,
+        capDisplay: "約$72B（約10.8兆円）",
+        roleShort: "🇯🇵 シリコンウエハ＆EUVフォトレジスト世界首位",
+        products: ["300mmシリコンウエハ（世界首位）", "EUVフォトレジスト"],
+        desc: "すべての半導体の土台となる300mmシリコンウエハで世界シェア首位（約30%）。さらに最先端回路描画用の感光材（EUVフォトレジスト）でも世界トップを誇る素材王者。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "先端ウエハ・レジスト供給" },
+          { target: "samsung", type: "supply", label: "シリコンウエハ供給" }
+        ]
+      },
+      {
+        id: "advantest",
+        name: "アドバンテスト",
+        enName: "Advantest Corporation",
+        layer: 1,
+        isJP: true,
+        marketCapB: 54,
+        capDisplay: "約$54B（約8.1兆円）",
+        roleShort: "🇯🇵 AI向けGPU・HBMテスト装置の覇者",
+        products: ["SoCテスタ（V93000）", "HBM向けメモリテスタ"],
+        desc: "複雑化・高発熱化するAI向けGPUやHBMメモリの出荷前検査装置（半導体テスタ）で世界シェア過半を握る。チップが高性能化するほど検査時間が延び需要が急増する。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "Blackwell等GPUテスタ供給" },
+          { target: "skhynix", type: "supply", label: "HBM検査装置を供給" }
+        ]
+      },
+      {
+        id: "disco",
+        name: "ディスコ",
+        enName: "DISCO Corporation",
+        layer: 1,
+        isJP: true,
+        marketCapB: 32,
+        capDisplay: "約$32B（約4.8兆円）",
+        roleShort: "🇯🇵 半導体を「切る・削る・磨く」世界独占企業",
+        products: ["ダイシングソー（切断装置）", "グラインダ（HBM薄化研削装置）"],
+        desc: "シリコンウエハをチップごとに切り出す装置や、HBMメモリを極限まで薄く削る研削装置で世界シェア7〜8割を独占。HBMの積層数増加に伴い消耗品（ブレード）需要も拡大。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "CoWoS後工程加工装置納入" },
+          { target: "skhynix", type: "supply", label: "HBMウエハ薄化装置納入" }
+        ]
+      },
+      {
+        id: "renesas",
+        name: "ルネサスエレクトロニクス",
+        enName: "Renesas Electronics Corporation",
+        layer: 1,
+        isJP: true,
+        marketCapB: 25,
+        capDisplay: "約$25B（約3.7兆円）",
+        roleShort: "🇯🇵 AIサーバー電源管理IC＆車載エッジAI",
+        products: ["AIサーバー用電源管理IC（PMIC）", "車載SoC（R-Car）"],
+        desc: "大電力を消費するAIサーバー内のGPUに精密かつ高効率に電力を供給する電源管理ICで高い世界シェアを持ち、AIデータセンターの省電力化を支える。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "AIサーバー向け電源IC供給" }
+        ]
+      },
+      {
+        id: "ajinomoto",
+        name: "味の素",
+        enName: "Ajinomoto Co., Inc.",
+        layer: 1,
+        isJP: true,
+        marketCapB: 23,
+        capDisplay: "約$23B（約3.4兆円）",
+        roleShort: "🇯🇵 半導体パッケージ絶縁フィルム「ABF」ほぼ独占",
+        products: ["ABF（味の素ビルドアップフィルム）"],
+        desc: "アミノ酸研究から生まれた絶縁フィルム「ABF」は、高性能CPU・AI向けGPUのパッケージ基板に不可欠な素材で世界シェアほぼ100%を独占。AI時代の隠れた最強ツルハシ銘柄。",
+        connections: [
+          { target: "ibiden", type: "supply", label: "AI基板向けABFフィルム供給" },
+          { target: "tsmc", type: "supply", label: "先端パッケージ用絶縁材供給" }
+        ]
+      },
+      {
+        id: "lasertec",
+        name: "レーザーテック",
+        enName: "Lasertec Corporation",
+        layer: 1,
+        isJP: true,
+        marketCapB: 16,
+        capDisplay: "約$16B（約2.4兆円）",
+        roleShort: "🇯🇵 EUVマスク欠陥検査装置の世界100%独占",
+        products: ["ACTIS（EUVマスク欠陥検査装置）"],
+        desc: "最先端AI半導体の回路原版（EUVマスク）の微細な欠陥を検査する装置で世界シェア100%を独占。ASMLのEUV露光装置が稼働する工場には必ず導入される唯一無二の存在。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "EUVマスク検査装置納入" },
+          { target: "asml", type: "partner", label: "EUV技術エコシステム連携" }
+        ]
+      },
+      {
+        id: "screen",
+        name: "SCREENホールディングス",
+        enName: "SCREEN Holdings Co., Ltd.",
+        layer: 1,
+        isJP: true,
+        marketCapB: 9.5,
+        capDisplay: "約$9.5B（約1.4兆円）",
+        roleShort: "🇯🇵 半導体ウエハ洗浄装置の世界トップシェア",
+        products: ["枚葉式ウエハ洗浄装置", "バッチ式洗浄装置"],
+        desc: "半導体製造の全工程のうち約3〜4割を占める「洗浄工程」の装置で世界首位級。回路の微細化が進むほどチリ1つの除去が歩留まりを左右するため需要が拡大。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "先端プロセス洗浄装置納入" },
+          { target: "samsung", type: "supply", label: "半導体洗浄装置納入" }
+        ]
+      },
+      {
+        id: "ibiden",
+        name: "イビデン",
+        enName: "IBIDEN Co., Ltd.",
+        layer: 1,
+        isJP: true,
+        marketCapB: 6.5,
+        capDisplay: "約$6.5B（約9,700億円）",
+        roleShort: "🇯🇵 AI向けGPU用ICパッケージ基板の世界首位級",
+        products: ["AIサーバー向け高多層ICパッケージ基板"],
+        desc: "NVIDIAのAI向けGPUチップとマザーボードを繋ぐ超精密な「ICパッケージ基板」で世界トップシェア。大型化・高多層化するAIチップ製造の重要ボトルネックを担う。",
+        connections: [
+          { target: "nvidia", type: "supply", label: "AI GPU向けパッケージ基板供給" },
+          { target: "ajinomoto", type: "supply", label: "絶縁材ABFを調達" }
+        ]
+      },
+      {
+        id: "sumco",
+        name: "SUMCO",
+        enName: "SUMCO Corporation",
+        layer: 1,
+        isJP: true,
+        marketCapB: 4.2,
+        capDisplay: "約$4.2B（約6,300億円）",
+        roleShort: "🇯🇵 先端300mmシリコンウエハ世界2強の一角",
+        products: ["最先端エピタキシャルウエハ", "300mmシリコンウエハ"],
+        desc: "信越化学工業と並び、世界のシリコンウエハ市場の約6割を日本2社で分け合う専業大手。AIロジック半導体やHBMメモリ向けの超平坦・高純度ウエハを供給。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "先端ロジック用ウエハ供給" },
+          { target: "skhynix", type: "supply", label: "メモリ用シリコンウエハ供給" }
+        ]
+      },
+      {
+        id: "socionext",
+        name: "ソシオネクスト",
+        enName: "Socionext Inc.",
+        layer: 1,
+        isJP: true,
+        marketCapB: 3.8,
+        capDisplay: "約$3.8B（約5,700億円）",
+        roleShort: "🇯🇵 カスタムSoC（特注AIチップ）設計専業",
+        products: ["カスタムAI ASIC設計", "先端チップレット設計"],
+        desc: "富士通・パナソニックのシステムLSI部門が統合して誕生したファブレス設計企業。クラウド事業者や自動車メーカー向けの特注AIチップ（カスタムSoC）設計で急成長。",
+        connections: [
+          { target: "tsmc", type: "supply", label: "設計したカスタムチップ製造委託" },
+          { target: "arm", type: "partner", label: "Armベースカスタムチップ開発" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // アプリケーション状態管理
+    // =========================================================================
+    let currentView = 'layers'; // 'layers' | 'bubbles'
+    let currentFilter = 'all';  // 'all' | 'jp' | 'picks'
+    let searchQuery = '';
+    let selectedCompanyId = null;
+
+    const companyMap = new Map(COMPANIES.map(c => [c.id, c]));
+    const layerMap = new Map(LAYERS.map(l => [l.id, l]));
+
+    // =========================================================================
+    // 初期化
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLayers();
+      renderBubbles();
+
+      // 背景クリックで関連線選択を解除
+      document.getElementById('view-layers').addEventListener('click', (e) => {
+        if (!e.target.closest('.company-card') && selectedCompanyId) {
+          clearSelection();
+        }
+      });
+
+      // ウィンドウリサイズ時に線とバブルを再描画
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (selectedCompanyId && currentView === 'layers') {
+            drawConnections(selectedCompanyId);
+          }
+          if (currentView === 'bubbles') {
+            renderBubbles();
+          }
+        }, 120);
+      });
+
+      // Escキーでドロワー閉じる／選択解除
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          clearSelection();
+        }
+      });
+    });
+
+    // =========================================================================
+    // フィルタリング判定ヘルパー
+    // =========================================================================
+    function isCompanyMatched(comp) {
+      const layer = layerMap.get(comp.layer);
+      if (currentFilter === 'jp' && !comp.isJP) return false;
+      if (currentFilter === 'picks' && !layer.isPicks) return false;
+
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        const hitName = comp.name.toLowerCase().includes(q);
+        const hitEn = comp.enName.toLowerCase().includes(q);
+        const hitRole = comp.roleShort.toLowerCase().includes(q);
+        const hitDesc = comp.desc.toLowerCase().includes(q);
+        const hitProd = comp.products.some(p => p.toLowerCase().includes(q));
+        if (!(hitName || hitEn || hitRole || hitDesc || hitProd)) return false;
+      }
+      return true;
+    }
+
+    // =========================================================================
+    // ビュー1：5層エコシステム構造の描画
+    // =========================================================================
+    function renderLayers() {
+      const wrapper = document.getElementById('layers-wrapper');
+      wrapper.innerHTML = '';
+
+      LAYERS.forEach(layer => {
+        const layerCompanies = COMPANIES
+          .filter(c => c.layer === layer.id)
+          .sort((a, b) => b.marketCapB - a.marketCapB);
+
+        const section = document.createElement('div');
+        section.className = `rounded-2xl border ${layer.borderClass} ${layer.bgClass} p-3.5 sm:p-4 shadow-md transition-all`;
+
+        // レイヤーヘッダー
+        const header = document.createElement('div');
+        header.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2.5 mb-3 border-b border-slate-800/80';
+        header.innerHTML = `
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${layer.badgeClass}">
+              ${layer.isPicks ? '⛏️ ツルハシ・インフラ' : '👑 モデル・応用'}
+            </span>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">${layer.name}</h2>
+          </div>
+          <span class="text-[11px] text-slate-400">${layer.subtitle}（${layerCompanies.length}社）</span>
+        `;
+        section.appendChild(header);
+
+        // 企業カードグリッド
+        const grid = document.createElement('div');
+        grid.className = 'flex flex-wrap gap-2 sm:gap-2.5';
+
+        layerCompanies.forEach(comp => {
+          const card = createCompanyCard(comp, layer);
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        wrapper.appendChild(section);
+      });
+
+      applyVisualStates();
+    }
+
+    function createCompanyCard(comp, layer) {
+      const card = document.createElement('div');
+      card.id = `card-${comp.id}`;
+      card.dataset.id = comp.id;
+
+      // 時価総額に応じた微妙なカード強調（メガキャップは少し存在感を出す）
+      const isMega = comp.marketCapB >= 1000;
+      const jpBorder = comp.isJP
+        ? 'border-rose-500/60 bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950/35'
+        : isMega
+          ? 'border-slate-600/90 bg-gradient-to-br from-slate-800/95 to-slate-900'
+          : 'border-slate-800 bg-slate-900/90';
+
+      card.className = `company-card relative rounded-xl border ${jpBorder} px-3 py-2 cursor-pointer flex flex-col justify-between min-w-[145px] sm:min-w-[168px] max-w-[235px] flex-grow sm:flex-grow-0`;
+
+      // シングルクリック：関連線アニメ表示のトグル
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.detail-trigger')) return;
+        e.stopPropagation();
+        toggleSelectCompany(comp.id);
+      });
+
+      // ダブルクリック：詳細ドロワーを開く
+      card.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        openDrawer(comp.id);
+      });
+
+      const jpBadge = comp.isJP
+        ? `<span class="inline-flex items-center px-1.5 py-0.2 rounded bg-rose-500/25 border border-rose-500/50 text-rose-200 text-[10px] font-bold">🇯🇵 JP</span>`
+        : `<span class="text-[10px] font-semibold text-slate-400">$${comp.marketCapB >= 1000 ? (comp.marketCapB/1000).toFixed(1) + 'T' : comp.marketCapB + 'B'}</span>`;
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-1.5 mb-1">
+          ${jpBadge}
+          <button type="button" onclick="event.stopPropagation(); openDrawer('${comp.id}')"
+            class="detail-trigger px-1.5 py-0.5 rounded-md bg-slate-800 hover:bg-sky-500 text-slate-300 hover:text-slate-950 text-[10px] font-bold border border-slate-700 hover:border-sky-400 transition">
+            詳細
+          </button>
+        </div>
+        <div>
+          <div class="font-extrabold text-white text-xs sm:text-[13px] leading-tight truncate">${comp.name}</div>
+          <div class="text-[10px] text-slate-400 truncate mt-0.5">${comp.roleShort.replace('🇯🇵 ', '')}</div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    // =========================================================================
+    // 関連線選択・SVGベジェ曲線描画
+    // =========================================================================
+    function toggleSelectCompany(id) {
+      if (selectedCompanyId === id) {
+        clearSelection();
+      } else {
+        selectedCompanyId = id;
+        document.getElementById('btn-reset-selection').classList.remove('hidden');
+        applyVisualStates();
+        drawConnections(id);
+      }
+    }
+
+    function clearSelection() {
+      selectedCompanyId = null;
+      document.getElementById('btn-reset-selection').classList.add('hidden');
+      const svg = document.getElementById('connections-svg');
+      if (svg) svg.innerHTML = '';
+      applyVisualStates();
+    }
+
+    function getConnectedIds(centerId) {
+      const set = new Set([centerId]);
+      const center = companyMap.get(centerId);
+      if (!center) return set;
+
+      // 自分から伸びるリンク
+      (center.connections || []).forEach(c => set.add(c.target));
+
+      // 他社から自分へ伸びる逆方向リンク
+      COMPANIES.forEach(other => {
+        (other.connections || []).forEach(c => {
+          if (c.target === centerId) set.add(other.id);
+        });
+      });
+
+      return set;
+    }
+
+    function drawConnections(centerId) {
+      const svg = document.getElementById('connections-svg');
+      const container = document.getElementById('view-layers');
+      svg.innerHTML = '';
+
+      const centerEl = document.getElementById(`card-${centerId}`);
+      if (!centerEl) return;
+
+      const contRect = container.getBoundingClientRect();
+      const cRect = centerEl.getBoundingClientRect();
+      const x1 = cRect.left - contRect.left + cRect.width / 2;
+      const y1 = cRect.top - contRect.top + cRect.height / 2;
+
+      const pairs = [];
+      const center = companyMap.get(centerId);
+      (center.connections || []).forEach(conn => {
+        pairs.push({ targetId: conn.target, type: conn.type });
+      });
+      COMPANIES.forEach(other => {
+        (other.connections || []).forEach(conn => {
+          if (conn.target === centerId && !pairs.some(p => p.targetId === other.id)) {
+            pairs.push({ targetId: other.id, type: conn.type });
+          }
+        });
+      });
+
+      pairs.forEach(pair => {
+        const targetEl = document.getElementById(`card-${pair.targetId}`);
+        if (!targetEl) return;
+
+        const tRect = targetEl.getBoundingClientRect();
+        const x2 = tRect.left - contRect.left + tRect.width / 2;
+        const y2 = tRect.top - contRect.top + tRect.height / 2;
+
+        // 滑らかなベジェ曲線
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const cx = x1 + dx * 0.5 - dy * 0.12;
+        const cy = y1 + dy * 0.5 + dx * 0.08;
+
+        const strokeColor = pair.type === 'partner' ? '#fbbf24' : '#38bdf8';
+
+        // 背景の薄いグロー線
+        const glowPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        glowPath.setAttribute('d', `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
+        glowPath.setAttribute('fill', 'none');
+        glowPath.setAttribute('stroke', strokeColor);
+        glowPath.setAttribute('stroke-width', '5');
+        glowPath.setAttribute('stroke-opacity', '0.18');
+        svg.appendChild(glowPath);
+
+        // アニメーション点線
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', strokeColor);
+        path.setAttribute('stroke-width', '2.5');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('class', 'conn-line');
+        svg.appendChild(path);
+
+        // 接続先ドット
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', x2);
+        dot.setAttribute('cy', y2);
+        dot.setAttribute('r', '4');
+        dot.setAttribute('fill', strokeColor);
+        svg.appendChild(dot);
+      });
+    }
+
+    // =========================================================================
+    // ビュー2：面積比例バブルチャートの描画（サークルパッキング配置）
+    // =========================================================================
+    function renderBubbles() {
+      const wrap = document.getElementById('bubble-canvas-wrap');
+      const svg = document.getElementById('bubble-svg');
+      const tooltip = document.getElementById('bubble-tooltip');
+
+      const width = Math.max(wrap.clientWidth || 1000, 340);
+      const isMobile = width < 640;
+      const height = isMobile ? 640 : 720;
+
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.style.height = `${height}px`;
+      svg.innerHTML = '';
+
+      // 時価総額が大きい順にソート
+      const sorted = [...COMPANIES].sort((a, b) => b.marketCapB - a.marketCapB);
+
+      // 面積比例スケーリング（半径 r = scale * sqrt(marketCapB)）
+      const maxCap = sorted[0].marketCapB; // 3500 (NVIDIA)
+      const maxRadius = isMobile ? Math.min(width * 0.21, 86) : Math.min(width * 0.13, 128);
+      const minRadius = isMobile ? 12 : 16;
+      const scale = maxRadius / Math.sqrt(maxCap);
+
+      const nodes = sorted.map(comp => {
+        const r = Math.max(minRadius, Math.sqrt(comp.marketCapB) * scale);
+        return { comp, r, x: 0, y: 0 };
+      });
+
+      // 中心から螺旋状に重ならないように配置するサークルパッキング
+      const placed = [];
+      const pad = isMobile ? 3 : 5;
+      const aspectRatio = width / height;
+
+      nodes.forEach((node, idx) => {
+        if (idx === 0) {
+          node.x = 0;
+          node.y = 0;
+          placed.push(node);
+          return;
+        }
+
+        let angle = idx * 0.7;
+        let dist = 10;
+        let found = false;
+
+        for (let step = 0; step < 3000; step++) {
+          const tx = Math.cos(angle) * dist * Math.sqrt(aspectRatio);
+          const ty = Math.sin(angle) * dist / Math.sqrt(aspectRatio);
+
+          let overlap = false;
+          for (let j = 0; j < placed.length; j++) {
+            const other = placed[j];
+            const dx = tx - other.x;
+            const dy = ty - other.y;
+            const minDist = node.r + other.r + pad;
+            if (dx * dx + dy * dy < minDist * minDist) {
+              overlap = true;
+              break;
+            }
+          }
+
+          if (!overlap) {
+            node.x = tx;
+            node.y = ty;
+            placed.push(node);
+            found = true;
+            break;
+          }
+
+          angle += 0.22;
+          dist += 0.35;
+        }
+
+        if (!found) {
+          node.x = Math.cos(idx) * 200;
+          node.y = Math.sin(idx) * 200;
+          placed.push(node);
+        }
+      });
+
+      // バウンディングボックスを計算してキャンバス中央にフィットさせる
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      placed.forEach(n => {
+        if (n.x - n.r < minX) minX = n.x - n.r;
+        if (n.x + n.r > maxX) maxX = n.x + n.r;
+        if (n.y - n.r < minY) minY = n.y - n.r;
+        if (n.y + n.r > maxY) maxY = n.y + n.r;
+      });
+
+      const packW = maxX - minX;
+      const packH = maxY - minY;
+      const fitScale = Math.min((width - 28) / packW, (height - 28) / packH, 1.15);
+      const offsetX = width / 2 - ((minX + maxX) / 2) * fitScale;
+      const offsetY = height / 2 - ((minY + maxY) / 2) * fitScale;
+
+      placed.forEach(n => {
+        const cx = n.x * fitScale + offsetX;
+        const cy = n.y * fitScale + offsetY;
+        const r = n.r * fitScale;
+        const layer = layerMap.get(n.comp.layer);
+        const matched = isCompanyMatched(n.comp);
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', `bubble-node ${matched ? '' : 'is-dimmed'}`);
+        g.setAttribute('transform', `translate(${cx}, ${cy})`);
+
+        // 円本体
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', r);
+        circle.setAttribute('fill', layer.hex);
+        circle.setAttribute('fill-opacity', n.comp.isJP ? '0.32' : '0.22');
+        circle.setAttribute('stroke', n.comp.isJP ? '#fb7185' : layer.hex);
+        circle.setAttribute('stroke-width', n.comp.isJP ? '2.4' : '1.5');
+        g.appendChild(circle);
+
+        // バブル内部ラベル（半径が十分な大きさのものに表示）
+        if (r >= 22) {
+          const title = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          title.setAttribute('text-anchor', 'middle');
+          title.setAttribute('dy', r >= 36 ? '-2' : '3');
+          title.setAttribute('fill', '#ffffff');
+          title.setAttribute('font-weight', '800');
+          const fontSize = Math.min(Math.max(r * 0.23, 9), 16);
+          title.setAttribute('font-size', `${fontSize}px`);
+          const labelText = (n.comp.isJP ? '🇯🇵' : '') + n.comp.name;
+          title.textContent = labelText.length > 14 && r < 48 ? labelText.slice(0, 12) + '…' : labelText;
+          g.appendChild(title);
+
+          if (r >= 36) {
+            const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            sub.setAttribute('text-anchor', 'middle');
+            sub.setAttribute('dy', `${fontSize + 2}`);
+            sub.setAttribute('fill', '#cbd5e1');
+            sub.setAttribute('font-size', `${Math.max(fontSize * 0.72, 8.5)}px`);
+            sub.textContent = n.comp.marketCapB >= 1000
+              ? `$${(n.comp.marketCapB / 1000).toFixed(1)}T`
+              : `$${n.comp.marketCapB}B`;
+            g.appendChild(sub);
+          }
+        } else if (n.comp.isJP && r >= 12) {
+          // 小さいバブルでも日本企業は🇯🇵マークを表示
+          const flag = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          flag.setAttribute('text-anchor', 'middle');
+          flag.setAttribute('dy', '4');
+          flag.setAttribute('font-size', '10px');
+          flag.textContent = '🇯🇵';
+          g.appendChild(flag);
+        }
+
+        // クリックで詳細パネルを開く
+        g.addEventListener('click', () => openDrawer(n.comp.id));
+
+        // ホバーでツールチップ表示
+        g.addEventListener('mouseenter', (e) => {
+          tooltip.innerHTML = `
+            <div class="font-extrabold text-white flex items-center gap-1.5">
+              ${n.comp.isJP ? '<span>🇯🇵</span>' : ''}
+              <span>${n.comp.name}</span>
+            </div>
+            <div class="text-sky-400 font-bold mt-0.5">${n.comp.capDisplay}</div>
+            <div class="text-slate-300 mt-0.5">${n.comp.roleShort.replace('🇯🇵 ', '')}</div>
+            <div class="text-[10px] text-slate-400 mt-1">クリックで詳細解説を開く →</div>
+          `;
+          tooltip.classList.remove('hidden');
+        });
+
+        g.addEventListener('mousemove', (e) => {
+          const padX = 14;
+          const padY = 14;
+          const left = Math.min(e.clientX + padX, window.innerWidth - 270);
+          const top = Math.min(e.clientY + padY, window.innerHeight - 110);
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+        });
+
+        g.addEventListener('mouseleave', () => {
+          tooltip.classList.add('hidden');
+        });
+
+        svg.appendChild(g);
+      });
+    }
+
+    // =========================================================================
+    // フィルター・検索・ビュー切り替え制御
+    // =========================================================================
+    function switchView(view) {
+      currentView = view;
+      const layersEl = document.getElementById('view-layers');
+      const bubblesEl = document.getElementById('view-bubbles');
+      const btnLayers = document.getElementById('btn-view-layers');
+      const btnBubbles = document.getElementById('btn-view-bubbles');
+      const guideLayers = document.getElementById('guide-layers');
+      const guideBubbles = document.getElementById('guide-bubbles');
+
+      if (view === 'layers') {
+        layersEl.classList.remove('hidden');
+        bubblesEl.classList.add('hidden');
+        btnLayers.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500 text-slate-950 shadow';
+        btnBubbles.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white';
+        guideLayers.classList.remove('hidden');
+        guideLayers.classList.add('flex');
+        guideBubbles.classList.add('hidden');
+        guideBubbles.classList.remove('flex');
+        if (selectedCompanyId) drawConnections(selectedCompanyId);
+      } else {
+        layersEl.classList.add('hidden');
+        bubblesEl.classList.remove('hidden');
+        btnBubbles.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500 text-slate-950 shadow';
+        btnLayers.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white';
+        guideBubbles.classList.remove('hidden');
+        guideBubbles.classList.add('flex');
+        guideLayers.classList.add('hidden');
+        guideLayers.classList.remove('flex');
+        renderBubbles();
+      }
+    }
+
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition';
+      });
+      const activeBtn = document.getElementById(`filter-${filterKey}`);
+      if (activeBtn) {
+        activeBtn.className = 'filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-white transition';
+      }
+      applyVisualStates();
+      if (currentView === 'bubbles') renderBubbles();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clear-search');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      applyVisualStates();
+      if (currentView === 'bubbles') renderBubbles();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearch('');
+    }
+
+    function applyVisualStates() {
+      const connectedSet = selectedCompanyId ? getConnectedIds(selectedCompanyId) : null;
+
+      COMPANIES.forEach(comp => {
+        const card = document.getElementById(`card-${comp.id}`);
+        if (!card) return;
+
+        card.classList.remove('is-selected', 'is-connected', 'is-dimmed');
+
+        if (selectedCompanyId) {
+          if (comp.id === selectedCompanyId) {
+            card.classList.add('is-selected');
+          } else if (connectedSet.has(comp.id)) {
+            card.classList.add('is-connected');
+          } else {
+            card.classList.add('is-dimmed');
+          }
+        } else {
+          if (!isCompanyMatched(comp)) {
+            card.classList.add('is-dimmed');
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 右スライドイン詳細ドロワー制御
+    // =========================================================================
+    function openDrawer(companyId) {
+      const comp = companyMap.get(companyId);
+      if (!comp) return;
+      const layer = layerMap.get(comp.layer);
+
+      // バッジ群
+      const badgesEl = document.getElementById('drawer-badges');
+      badgesEl.innerHTML = `
+        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${layer.badgeClass}">
+          ${layer.shortName}
+        </span>
+        ${comp.isJP
+          ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-500/20 text-rose-200 border border-rose-500/40">🇯🇵 日本企業</span>'
+          : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">🌐 グローバル</span>'}
+      `;
+
+      document.getElementById('drawer-title').textContent = comp.name;
+      document.getElementById('drawer-en-name').textContent = comp.enName;
+      document.getElementById('drawer-cap').textContent = comp.capDisplay;
+      document.getElementById('drawer-role-short').textContent = comp.roleShort.replace('🇯🇵 ', '');
+      document.getElementById('drawer-desc').textContent = comp.desc;
+
+      // 主力製品・キーワード
+      const prodEl = document.getElementById('drawer-products');
+      prodEl.innerHTML = comp.products.map(p => `
+        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700/90 text-xs font-medium text-slate-200">
+          ${p}
+        </span>
+      `).join('');
+
+      // 双方向のサプライチェーン・資本提携リスト
+      const connList = [];
+      (comp.connections || []).forEach(c => {
+        const target = companyMap.get(c.target);
+        if (target) connList.push({ company: target, type: c.type, label: c.label });
+      });
+      COMPANIES.forEach(other => {
+        (other.connections || []).forEach(c => {
+          if (c.target === comp.id && !connList.some(item => item.company.id === other.id)) {
+            connList.push({ company: other, type: c.type, label: `← ${c.label}` });
+          }
+        });
+      });
+
+      const connEl = document.getElementById('drawer-connections');
+      if (connList.length === 0) {
+        connEl.innerHTML = `<p class="text-xs text-slate-500">直接リンク情報はありません。</p>`;
+      } else {
+        connEl.innerHTML = connList.map(item => {
+          const isPartner = item.type === 'partner';
+          const badgeStyle = isPartner
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+            : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+          return `
+            <button type="button" onclick="openDrawer('${item.company.id}')"
+              class="w-full text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-600 transition flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                  ${item.company.isJP ? '<span>🇯🇵</span>' : ''}
+                  <span>${item.company.name}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${item.label}</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold border ${badgeStyle}">
+                ${isPartner ? '資本・提携' : '供給網'}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+      document.getElementById('detail-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+      document.getElementById('detail-drawer').classList.add('translate-x-full');
+    }
+  </script>
+</body>
+</html>
