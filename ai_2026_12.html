@@ -98,6 +98,25 @@
       opacity: 0.16;
       filter: grayscale(80%);
     }
+    .note-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      background: rgba(65, 201, 180, 0.14);
+      border: 1px solid rgba(65, 201, 180, 0.48);
+      color: #5eead4;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .note-back-btn:hover {
+      background: rgba(65, 201, 180, 0.28);
+      color: #ffffff;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
@@ -110,6 +129,9 @@
         <div class="flex items-start sm:items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
+              <a href="https://note.com/entamepapa/n/n066e2ce0ee16" class="note-back-btn">
+                ← Note記事に戻る
+              </a>
               <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">
                 2026年12月版
               </span>
