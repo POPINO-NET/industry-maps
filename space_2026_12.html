@@ -72,6 +72,13 @@
   }
   .badge-date { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
   .badge-count { background: rgba(251, 191, 36, 0.15); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .note-back-btn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px;
+    background: rgba(65, 201, 180, 0.14); border: 1px solid rgba(65, 201, 180, 0.48);
+    color: #5eead4; border-radius: 999px; font-size: 11px; font-weight: 700;
+    text-decoration: none; transition: all 0.2s ease; white-space: nowrap;
+  }
+  .note-back-btn:hover { background: rgba(65, 201, 180, 0.28); color: #ffffff; }
   h1 {
     font-size: clamp(16px, 2.1vw, 21px);
     font-weight: 800;
@@ -415,6 +422,7 @@
   <div class="header-top">
     <div class="title-block">
       <div class="badges">
+        <a href="https://note.com/entamepapa/n/n3a50182baaae" class="note-back-btn">← Note記事に戻る</a>
         <span class="badge badge-date">2026年12月版</span>
         <span class="badge badge-count">全60社 / 🇯🇵 日本17社</span>
       </div>
