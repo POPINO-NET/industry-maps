@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>宇宙エコシステム＆ツルハシ企業マップ（2026年12月版）｜全60社・日本企業16社</title>
+<title>宇宙エコシステム＆ツルハシ企業マップ（2026年12月版）｜全60社・日本企業17社</title>
 
 <!-- OGP基本設定（Note・SNS共通） -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://popino-net.github.io/industry-maps/space_2026_12.html" />
-<meta property="og:title" content="宇宙エコシステム＆ツルハシ企業マップ（2026年12月版）｜全60社・日本企業16社" />
-<meta property="og:description" content="宇宙AIデータセンター・衛星通信(D2D)・月火星探査・防衛SSA/STM・商業ステーション・衛星データ利活用まで全60社（日本企業16社）の繋がりと規模を比較できるインタラクティブマップ。" />
+<meta property="og:title" content="宇宙エコシステム＆ツルハシ企業マップ（2026年12月版）｜全60社・日本企業17社" />
+<meta property="og:description" content="宇宙AIデータセンター・衛星通信(D2D)・月火星探査・防衛SSA/STM・商業ステーション・衛星データ利活用まで全60社（日本企業17社）の繋がりと規模を比較できるインタラクティブマップ。" />
 <meta property="og:image" content="https://popino-net.github.io/industry-maps/ogp_space_2026_12.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -17,7 +17,7 @@
 <!-- X (Twitter) カード設定 -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="宇宙エコシステム＆ツルハシ企業マップ（2026年12月版）" />
-<meta name="twitter:description" content="全60社（日本企業16社）を6つのホットテーマと5層構造・面積比例バブルで可視化。" />
+<meta name="twitter:description" content="全60社（日本企業17社）を6つのホットテーマと5層構造・面積比例バブルで可視化。" />
 <meta name="twitter:image" content="https://popino-net.github.io/industry-maps/ogp_space_2026_12.png" />
 
 <style>
@@ -416,7 +416,7 @@
     <div class="title-block">
       <div class="badges">
         <span class="badge badge-date">2026年12月版</span>
-        <span class="badge badge-count">全60社 / 🇯🇵 日本16社</span>
+        <span class="badge badge-count">全60社 / 🇯🇵 日本17社</span>
       </div>
       <h1>宇宙エコシステム＆ツルハシ企業マップ（全6テーマ完全版）</h1>
     </div>
@@ -428,7 +428,7 @@
       </div>
       <div class="seg-group" id="base-filter-group">
         <button class="btn active" data-filter="all">すべて (60)</button>
-        <button class="btn" data-filter="jp">🇯🇵 日本企業 (16)</button>
+        <button class="btn" data-filter="jp">🇯🇵 日本企業 (17)</button>
         <button class="btn" data-filter="pick">⛏ ツルハシ・インフラ</button>
       </div>
       <input type="text" id="search-input" class="search-input" placeholder="🔍 企業名・技術・証券コード検索" />
@@ -461,7 +461,7 @@
   <svg id="link-svg"></svg>
   <div id="stack-view" class="layers-wrap"></div>
   <div id="bubble-view">
-    <div class="bubble-note">※円の面積が時価総額・推定評価額（2026年12月時点の概算目安）に比例しています。タップすると詳細パネルが開きます。</div>
+    <div class="bubble-note">※円の面積が時価総額・推定評価額（2026年12月時点の概算目安）に比例しています。タップすると詳細パネルが開きます。Amazon Leo・AWS（Amazon）、Starlink（SpaceX）、楽天モバイル（楽天G）などは親会社全体の値です。</div>
     <div class="bubble-wrap" id="bubble-wrap"></div>
   </div>
 </main>
@@ -506,10 +506,10 @@
 <script>
 const LAYERS = [
   { id: 5, cls: "l5", tag: "サービス・アプリ", tagCls: "service", title: "第5層：宇宙データ・地球観測・防災/防衛AIアプリ", sub: "衛星画像・気象・位置情報・AI統合分析・一般向け通信サービス (6社)" },
-  { id: 4, cls: "l4", tag: "プラットフォーム", tagCls: "service", title: "第4層：衛星通信（D2D）・宇宙AIデータセンター", sub: "スマホ直接通信・低軌道ブロードバンド・軌道上GPU演算 (10社)" },
+  { id: 4, cls: "l4", tag: "プラットフォーム", tagCls: "service", title: "第4層：衛星通信（D2D）・宇宙AIデータセンター", sub: "スマホ直接通信・低軌道ブロードバンド・軌道上GPU演算 (11社)" },
   { id: 3, cls: "l3", tag: "ツルハシ・インフラ", tagCls: "", title: "第3層：地上局・光通信・SSA/STM（宇宙交通管理）", sub: "クラウド地上局・光データ中継・衛星管制・デブリ追跡網 (10社)" },
   { id: 2, cls: "l2", tag: "ツルハシ・インフラ", tagCls: "", title: "第2層：宇宙輸送・商業ステーション・宇宙製造・月面着陸船", sub: "ロケット・有人宇宙船・商業ステーション・宇宙創薬・月面ランダー (18社)" },
-  { id: 1, cls: "l1", tag: "ツルハシ・インフラ", tagCls: "", title: "第1層：宇宙用部品・素材・推進系・デブリ除去", sub: "耐放射線半導体・炭素繊維・耐熱合金・封止材・宇宙服・軌道上保守 (16社)" }
+  { id: 1, cls: "l1", tag: "ツルハシ・インフラ", tagCls: "", title: "第1層：宇宙用部品・素材・推進系・デブリ除去", sub: "耐放射線半導体・炭素繊維・耐熱合金・封止材・推進装置・軌道上保守 (15社)" }
 ];
 
 const THEME_LABELS = {
@@ -523,72 +523,74 @@ const THEME_LABELS = {
 
 const COMPANIES = [
   // Layer 5 (6)
-  { id: "pltr", layer: 5, name: "Palantir", country: "US", ticker: "PLTR", capLabel: "$160B", capB: 160, jp: false, pick: false, themes: ["aidc","ssa","data"], short: "衛星画像・センサー情報を統合分析するAI防衛/企業基盤", detail: "衛星画像や各種センサーから得られる膨大なデータをAIで統合分析し、防衛・インフラ・企業の意思決定に直結させるソフトウェア基盤。", supply: ["bsky","pl","lmt","slingshot"], capital: [] },
-  { id: "sb", layer: 5, name: "ソフトバンク", country: "JP", ticker: "9434", capLabel: "$65B", capB: 65, jp: true, pick: false, themes: ["comm"], short: "HAPS（成層圏通信）・衛星連携による圏外エリア解消", detail: "成層圏通信プラットフォーム（HAPS）や衛星通信との連携を進め、災害時や山間部・海洋での通信インフラ確保を担う。", supply: ["eutelsat"], capital: ["ntt"] },
+  { id: "pltr", layer: 5, name: "Palantir", country: "US", ticker: "PLTR", capLabel: "$469B", capB: 469, jp: false, pick: false, themes: ["aidc","ssa","data"], short: "衛星画像・センサー情報を統合分析するAI防衛/企業基盤", detail: "衛星画像や各種センサーから得られる膨大なデータをAIで統合分析し、防衛・インフラ・企業の意思決定に直結させるソフトウェア基盤。", supply: ["bsky","pl","lmt","slingshot"], capital: [] },
+  { id: "sb", layer: 5, name: "ソフトバンク", country: "JP", ticker: "9434", capLabel: "$72B", capB: 72, jp: true, pick: false, themes: ["comm"], short: "Starlink Direct（2026年4月開始）＋HAPSで圏外エリアを解消", detail: "2026年4月に衛星とスマホの直接通信「SoftBank Starlink Direct」を開始。成層圏通信プラットフォーム（HAPS）も進め、災害時や山間部・海洋での通信確保を担う。", supply: ["starlink","eutelsat"], capital: ["ntt"] },
   { id: "vantor", layer: 5, name: "Vantor (旧Maxar)", country: "US", ticker: "未上場", capLabel: "$6.5B", capB: 6.5, jp: false, pick: false, themes: ["moon","ssa","data"], short: "高解像度地球観測・3D地球デジタルツインデータ大手", detail: "世界トップクラスの高解像度衛星画像と3D地形データを提供。宇宙機の製造実績もあり、月・宇宙探査分野の基盤技術も持つ。", supply: ["aws","pltr"], capital: [] },
-  { id: "pl", layer: 5, name: "Planet Labs", country: "US", ticker: "PL", capLabel: "$1.2B", capB: 1.2, jp: false, pick: false, themes: ["aidc","data"], short: "毎日全地球を撮影しAIで変化を検出する地球観測網", detail: "多数の小型観測衛星で地球全体を毎日スキャン。農業・金融・環境監視・防災向けに変化検出データをサブスクリプション提供。", supply: ["aws","goog","rklb"], capital: ["goog"] },
-  { id: "bsky", layer: 5, name: "BlackSky", country: "US", ticker: "BKSY", capLabel: "$0.6B", capB: 0.6, jp: false, pick: false, themes: ["aidc","ssa","data"], short: "高頻度衛星画像＋AI自動ターゲット検知（防衛・経済）", detail: "リアルタイム性の高い地球観測とAI自動解析を組み合わせ、防衛機関や政府向けに即時性の高いインテリジェンスを提供。", supply: ["rklb","aws"], capital: ["pltr"] },
-  { id: "spir", layer: 5, name: "Spire Global", country: "US", ticker: "SPIR", capLabel: "$0.4B", capB: 0.4, jp: false, pick: false, themes: ["data"], short: "気象データ・船舶/航空機追跡（AIS/ADS-B）を提供", detail: "小型衛星群から気象・海洋・航空データを収集し、航空会社・物流・気象庁などへサブスク型でデータ販売。", supply: ["aws"], capital: [] },
+  { id: "pl", layer: 5, name: "Planet Labs", country: "US", ticker: "PL", capLabel: "$4.5B", capB: 4.5, jp: false, pick: false, themes: ["aidc","data"], short: "毎日全地球を撮影しAIで変化を検出する地球観測網", detail: "多数の小型観測衛星で地球全体を毎日スキャン。農業・金融・環境監視・防災向けに変化検出データをサブスクリプション提供。", supply: ["aws","goog","rklb"], capital: ["goog"] },
+  { id: "bsky", layer: 5, name: "BlackSky", country: "US", ticker: "BKSY", capLabel: "$0.7B", capB: 0.7, jp: false, pick: false, themes: ["aidc","ssa","data"], short: "高頻度衛星画像＋AI自動ターゲット検知（防衛・経済）", detail: "リアルタイム性の高い地球観測とAI自動解析を組み合わせ、防衛機関や政府向けに即時性の高いインテリジェンスを提供。", supply: ["rklb","aws"], capital: ["pltr"] },
+  { id: "spir", layer: 5, name: "Spire Global", country: "US", ticker: "SPIR", capLabel: "$0.3B", capB: 0.3, jp: false, pick: false, themes: ["data"], short: "気象データ・船舶/航空機追跡（AIS/ADS-B）を提供", detail: "小型衛星群から気象・海洋・航空データを収集し、航空会社・物流・気象庁などへサブスク型でデータ販売。", supply: ["aws"], capital: [] },
 
-  // Layer 4 (10)
-  { id: "nvda", layer: 4, name: "NVIDIA (宇宙AI連携)", country: "US", ticker: "NVDA", capLabel: "$3.5T", capB: 3500, jp: false, pick: true, themes: ["aidc","moon","data"], short: "宇宙データセンター向け高効率AIチップ・エッジAI", detail: "宇宙空間でのリアルタイム画像解析やオービタルDC（軌道上データセンター）に向けた省電力・高性能AIコンピューティング基盤を提供。", supply: ["starcloud","pl","goog"], capital: ["starcloud"] },
-  { id: "kuiper", layer: 4, name: "Project Kuiper", country: "US", ticker: "AMZN", capLabel: "$2.3T", capB: 2300, jp: false, pick: false, themes: ["comm"], short: "Amazonが構築する低軌道ブロードバンド衛星網", detail: "Amazonの低軌道衛星コンステレーション。AWSと直結したクラウド＋宇宙通信の一体インフラを目指す。", supply: ["blue","mhi","aws"], capital: [] },
-  { id: "starlink", layer: 4, name: "Starlink", country: "US", ticker: "SpaceX", capLabel: "$350B", capB: 350, jp: false, pick: false, themes: ["comm","ssa"], short: "低軌道衛星通信の王者＋スマホ直接通信（Direct to Cell）", detail: "SpaceXが運営する世界最大の低軌道衛星通信網。通常のスマホと直接つながるD2Dサービスを世界各国の携帯キャリアと展開。", supply: ["kddi"], capital: ["spacex"] },
-  { id: "kddi", layer: 4, name: "KDDI", country: "JP", ticker: "9433", capLabel: "$62B", capB: 62, jp: true, pick: false, themes: ["comm"], short: "Starlink Direct to Cellの日本展開（au圏外解消）", detail: "SpaceXと提携し、auスマホが衛星と直接つながる通信サービスを展開。日本の山間部・離島・災害時の通信維持に強み。", supply: ["starlink"], capital: ["starlink"] },
-  { id: "asts", layer: 4, name: "AST SpaceMobile", country: "US", ticker: "ASTS", capLabel: "$8.5B", capB: 8.5, jp: false, pick: false, themes: ["comm"], short: "市販スマホにそのまま繋がる大型アンテナ搭載衛星網", detail: "専用端末なしで通常のスマートフォンにブロードバンド通信を届けるD2Dの先駆者。日米大手キャリアと連携。", supply: ["spacex","blue"], capital: ["goog"] },
-  { id: "irdm", layer: 4, name: "Iridium", country: "US", ticker: "IRDM", capLabel: "$3.8B", capB: 3.8, jp: false, pick: false, themes: ["comm"], short: "極域を含む地球全土をカバーする低軌道衛星通信・D2D", detail: "衛星間光リンクを備えた低軌道通信網で、航空・海事・防衛・IoT向けに安定した音声・データ通信を提供。", supply: ["spacex"], capital: [] },
-  { id: "gsat", layer: 4, name: "Globalstar", country: "US", ticker: "GSAT", capLabel: "$2.6B", capB: 2.6, jp: false, pick: false, themes: ["comm"], short: "iPhoneの衛星SOS通信・メッセージ機能に衛星網を提供", detail: "Appleとの強力な提携により、iPhone向けの緊急SOS・衛星メッセージ機能のインフラを担う低軌道衛星通信企業。", supply: ["spacex"], capital: [] },
-  { id: "eutelsat", layer: 4, name: "Eutelsat (OneWeb)", country: "FR", ticker: "ETL", capLabel: "$2.4B", capB: 2.4, jp: false, pick: false, themes: ["comm"], short: "欧州発の低軌道衛星コンステレーション（法人・政府）", detail: "OneWebとの統合で静止軌道＋低軌道のハイブリッド衛星網を保有。法人・航空・政府機関向け通信で存在感。", supply: ["spacex","sb"], capital: [] },
-  { id: "tsat", layer: 4, name: "Telesat", country: "CA", ticker: "TSAT", capLabel: "$0.9B", capB: 0.9, jp: false, pick: false, themes: ["comm"], short: "法人・通信キャリア向け低軌道衛星網「Lightspeed」", detail: "企業・通信キャリア向けに高品質なバックホール通信を提供する次世代低軌道コンステレーションを構築中。", supply: ["spacex"], capital: [] },
-  { id: "starcloud", layer: 4, name: "Starcloud", country: "US", ticker: "未上場", capLabel: "$0.5B", capB: 0.5, jp: false, pick: false, themes: ["aidc"], short: "宇宙太陽光発電×GPU演算の軌道上AIデータセンター", detail: "地上の電力・冷却不足を解消するため、宇宙空間の太陽光と放射冷却を活用した「軌道上AIデータセンター」の構築を目指すパイオニア。", supply: ["nvda","spacex","rdw"], capital: ["nvda"] },
+  // Layer 4 (11)
+  { id: "nvda", layer: 4, name: "NVIDIA (宇宙AI連携)", country: "US", ticker: "NVDA", capLabel: "$3.3T", capB: 3306, jp: false, pick: true, themes: ["aidc","moon","data"], short: "宇宙データセンター向け高効率AIチップ・エッジAI", detail: "宇宙空間でのリアルタイム画像解析やオービタルDC（軌道上データセンター）に向けた省電力・高性能AIコンピューティング基盤を提供。", supply: ["starcloud","pl","goog"], capital: ["starcloud"] },
+  { id: "kuiper", layer: 4, name: "Amazon Leo（旧Project Kuiper）", country: "US", ticker: "AMZN", capLabel: "$2.8T", capB: 2805, jp: false, pick: false, themes: ["comm"], short: "Amazonの低軌道ブロードバンド衛星網（2025年11月に改称）", detail: "Amazonの低軌道衛星コンステレーション（旧Project Kuiper）。AWSと直結したクラウド＋宇宙通信の一体インフラを目指す。※規模はAmazon全体の時価総額。", supply: ["blue","mhi","aws"], capital: [] },
+  { id: "starlink", layer: 4, name: "Starlink", country: "US", ticker: "SPCX（SpaceX）", capLabel: "$2.1T", capB: 2070, jp: false, pick: false, themes: ["comm","ssa"], short: "低軌道衛星通信の王者＋スマホ直接通信（Direct to Cell）", detail: "SpaceXが運営する世界最大の低軌道衛星通信網。スマホと直接つながるD2Dを世界の携帯キャリアと展開し、日本ではKDDI・ドコモ・ソフトバンクの3社が採用。※規模はSpaceX全体の時価総額。", supply: ["kddi","ntt","sb"], capital: ["spacex"] },
+  { id: "kddi", layer: 4, name: "KDDI", country: "JP", ticker: "9433", capLabel: "$64B", capB: 64, jp: true, pick: false, themes: ["comm"], short: "Starlink Direct to Cellの日本展開（au圏外解消）", detail: "SpaceXと提携し、auスマホが衛星と直接つながる通信サービスを展開。日本の山間部・離島・災害時の通信維持に強み。", supply: ["starlink"], capital: ["starlink"] },
+  { id: "rakuten", layer: 4, name: "楽天モバイル", country: "JP", ticker: "4755", capLabel: "$7.8B", capB: 7.8, jp: true, pick: false, themes: ["comm"], short: "AST SpaceMobileと組む衛星×スマホ直接通信（Rakuten AST）", detail: "AST SpaceMobileの大型低軌道衛星を使い、市販スマホで動画も見られる衛星ブロードバンド直接通信を目指す。2026年内にテスト運用を始め、新会社「Rakuten AST」で2029年3月末までの本格開始を予定。※規模は親会社・楽天グループ全体の時価総額。", supply: ["asts"], capital: ["asts"] },
+  { id: "asts", layer: 4, name: "AST SpaceMobile", country: "US", ticker: "ASTS", capLabel: "$8.1B", capB: 8.1, jp: false, pick: false, themes: ["comm"], short: "市販スマホにそのまま繋がる大型アンテナ搭載衛星網", detail: "専用端末なしで通常のスマートフォンにブロードバンド通信を届けるD2Dの先駆者。日本では楽天モバイルと組み、米大手キャリアとも連携。", supply: ["spacex","blue"], capital: ["goog","rakuten"] },
+  { id: "irdm", layer: 4, name: "Iridium", country: "US", ticker: "IRDM", capLabel: "$5.1B", capB: 5.1, jp: false, pick: false, themes: ["comm"], short: "極域を含む地球全土をカバーする低軌道衛星通信・D2D", detail: "衛星間光リンクを備えた低軌道通信網で、航空・海事・防衛・IoT向けに安定した音声・データ通信を提供。", supply: ["spacex"], capital: [] },
+  { id: "gsat", layer: 4, name: "Globalstar", country: "US", ticker: "GSAT", capLabel: "$11B", capB: 11.3, jp: false, pick: false, themes: ["comm"], short: "iPhoneの衛星SOS通信・メッセージ機能に衛星網を提供", detail: "Appleとの強力な提携により、iPhone向けの緊急SOS・衛星メッセージ機能のインフラを担う低軌道衛星通信企業。", supply: ["spacex"], capital: [] },
+  { id: "eutelsat", layer: 4, name: "Eutelsat (OneWeb)", country: "FR", ticker: "ETL", capLabel: "$2.1B", capB: 2.1, jp: false, pick: false, themes: ["comm"], short: "欧州発の低軌道衛星コンステレーション（法人・政府）", detail: "OneWebとの統合で静止軌道＋低軌道のハイブリッド衛星網を保有。法人・航空・政府機関向け通信で存在感。", supply: ["spacex","sb"], capital: [] },
+  { id: "tsat", layer: 4, name: "Telesat", country: "CA", ticker: "TSAT", capLabel: "$0.8B", capB: 0.8, jp: false, pick: false, themes: ["comm"], short: "法人・通信キャリア向け低軌道衛星網「Lightspeed」", detail: "企業・通信キャリア向けに高品質なバックホール通信を提供する次世代低軌道コンステレーションを構築中。", supply: ["spacex"], capital: [] },
+  { id: "starcloud", layer: 4, name: "Starcloud", country: "US", ticker: "未上場", capLabel: "$2.3B", capB: 2.3, jp: false, pick: false, themes: ["aidc"], short: "宇宙太陽光発電×GPU演算の軌道上AIデータセンター", detail: "地上の電力・冷却不足を解消するため、宇宙空間の太陽光と放射冷却を活用した「軌道上AIデータセンター」の構築を目指すパイオニア。", supply: ["nvda","spacex","rdw"], capital: ["nvda"] },
 
   // Layer 3 (10)
-  { id: "goog", layer: 3, name: "Google Cloud", country: "US", ticker: "GOOGL", capLabel: "$2.2T", capB: 2200, jp: false, pick: true, themes: ["aidc","comm","data"], short: "宇宙AIデータセンター構想＋地球空間データ解析基盤", detail: "衛星画像解析（Earth Engine）やクラウドインフラに加え、宇宙空間でのTPU搭載AIデータセンター構想でも注目。", supply: ["pl","asts"], capital: ["spacex","pl"] },
-  { id: "aws", layer: 3, name: "AWS (Ground Station)", country: "US", ticker: "AMZN", capLabel: "$2.3T", capB: 2300, jp: false, pick: true, themes: ["aidc","comm","data"], short: "クラウド直結型の地上局サービス（即時AI解析基盤）", detail: "自社で地上局を持たなくても、AWS上のアンテナ経由で衛星データを直接クラウドへ取り込み即時AI解析できるインフラ。", supply: ["pl","bsky","spir","kuiper"], capital: [] },
-  { id: "ntt", layer: 3, name: "NTT", country: "JP", ticker: "9432", capLabel: "$95B", capB: 95, jp: true, pick: true, themes: ["aidc","comm"], short: "光電融合「IOWN」宇宙展開・非地上系ネットワーク連携", detail: "低消費電力・低遅延の光電融合技術（IOWN）を宇宙・成層圏・低軌道衛星通信へ拡張する構想を推進。", supply: ["jsat"], capital: ["jsat","sb"] },
-  { id: "ktos", layer: 3, name: "Kratos Defense", country: "US", ticker: "KTOS", capLabel: "$3.8B", capB: 3.8, jp: false, pick: true, themes: ["comm","ssa"], short: "仮想化地上局ソフト・衛星管制システム（OpenSpace）", detail: "従来の専用ハード地上局をソフトウェア化する「仮想化地上局」のリーディング企業。多数の衛星管制や防衛SSAに不可欠。", supply: ["irdm","tsat"], capital: [] },
-  { id: "vsat", layer: 3, name: "Viasat", country: "US", ticker: "VSAT", capLabel: "$2.2B", capB: 2.2, jp: false, pick: true, themes: ["comm","ssa"], short: "航空機・海事・防衛向け高速衛星ブロードバンド網", detail: "Inmarsat買収により世界規模の衛星通信・地上局ネットワークを統合。航空機内Wi-Fiや防衛通信で強み。", supply: [], capital: [] },
-  { id: "jsat", layer: 3, name: "スカパーJSAT HD", country: "JP", ticker: "9412", capLabel: "$2.1B", capB: 2.1, jp: true, pick: true, themes: ["aidc","comm","ssa"], short: "アジア最大の衛星通信事業者・宇宙光通信/NTN推進", detail: "衛星通信・宇宙光通信に加え、NTTとの宇宙統合ネットワーク構築やスペースデブリ除去実証など幅広く展開。", supply: ["ntt","astroscale"], capital: ["ntt"] },
+  { id: "goog", layer: 3, name: "Google Cloud", country: "US", ticker: "GOOGL", capLabel: "$3.4T", capB: 3441, jp: false, pick: true, themes: ["aidc","comm","data"], short: "宇宙AIデータセンター構想＋地球空間データ解析基盤", detail: "衛星画像解析（Earth Engine）やクラウドインフラに加え、宇宙空間でのTPU搭載AIデータセンター構想でも注目。", supply: ["pl","asts"], capital: ["spacex","pl"] },
+  { id: "aws", layer: 3, name: "AWS (Ground Station)", country: "US", ticker: "AMZN", capLabel: "$2.8T", capB: 2805, jp: false, pick: true, themes: ["aidc","comm","data"], short: "クラウド直結型の地上局サービス（即時AI解析基盤）", detail: "自社で地上局を持たなくても、AWS上のアンテナ経由で衛星データを直接クラウドへ取り込み即時AI解析できるインフラ。※規模はAmazon全体の時価総額。", supply: ["pl","bsky","spir","kuiper"], capital: [] },
+  { id: "ntt", layer: 3, name: "NTT", country: "JP", ticker: "9432", capLabel: "$87B", capB: 87, jp: true, pick: true, themes: ["aidc","comm"], short: "光電融合「IOWN」宇宙展開・非地上系ネットワーク連携", detail: "低消費電力・低遅延の光電融合技術（IOWN）を宇宙・成層圏・低軌道衛星通信へ拡張する構想を推進。ドコモは2026年4月に「docomo Starlink Direct」を開始。", supply: ["jsat","starlink"], capital: ["jsat","sb"] },
+  { id: "ktos", layer: 3, name: "Kratos Defense", country: "US", ticker: "KTOS", capLabel: "$6.1B", capB: 6.1, jp: false, pick: true, themes: ["comm","ssa"], short: "仮想化地上局ソフト・衛星管制システム（OpenSpace）", detail: "従来の専用ハード地上局をソフトウェア化する「仮想化地上局」のリーディング企業。多数の衛星管制や防衛SSAに不可欠。", supply: ["irdm","tsat"], capital: [] },
+  { id: "vsat", layer: 3, name: "Viasat", country: "US", ticker: "VSAT", capLabel: "$8.7B", capB: 8.7, jp: false, pick: true, themes: ["comm","ssa"], short: "航空機・海事・防衛向け高速衛星ブロードバンド網", detail: "Inmarsat買収により世界規模の衛星通信・地上局ネットワークを統合。航空機内Wi-Fiや防衛通信で強み。", supply: [], capital: [] },
+  { id: "jsat", layer: 3, name: "スカパーJSAT HD", country: "JP", ticker: "9412", capLabel: "$3.2B", capB: 3.2, jp: true, pick: true, themes: ["aidc","comm","ssa"], short: "アジア最大の衛星通信事業者・宇宙光通信/NTN推進", detail: "衛星通信・宇宙光通信に加え、NTTとの宇宙統合ネットワーク構築やスペースデブリ除去実証など幅広く展開。", supply: ["ntt","astroscale"], capital: ["ntt"] },
   { id: "gilt", layer: 3, name: "Gilat Satellite", country: "IL", ticker: "GILT", capLabel: "$0.4B", capB: 0.4, jp: false, pick: true, themes: ["comm"], short: "地上局設備・モデム・衛星バックホール機器大手", detail: "低軌道・静止軌道コンステレーション向けの地上局アンテナ・モデム機器を供給する「地上のツルハシ」企業。", supply: ["tsat","eutelsat"], capital: [] },
   { id: "leolabs", layer: 3, name: "LeoLabs", country: "US", ticker: "未上場", capLabel: "$0.4B", capB: 0.4, jp: false, pick: true, themes: ["ssa"], short: "商業SSA（宇宙状況把握）・レーダーによるデブリ追跡網", detail: "世界中に配置したフェーズドアレイレーダー網で低軌道の衛星・デブリをリアルタイム追跡する宇宙交通管理のインフラ企業。", supply: ["starlink","astroscale"], capital: [] },
   { id: "slingshot", layer: 3, name: "Slingshot Aerospace", country: "US", ticker: "未上場", capLabel: "$0.3B", capB: 0.3, jp: false, pick: true, themes: ["ssa","data"], short: "宇宙交通管理（STM）・AI衝突予測プラットフォーム", detail: "光学センサー網とAIを活用し、軌道上の物体識別・衝突回避アラートを政府・衛星事業者へ提供するSTM大手。", supply: ["pltr"], capital: [] },
   { id: "warpspace", layer: 3, name: "ワープスペース", country: "JP", ticker: "未上場", capLabel: "$0.1B", capB: 0.1, jp: true, pick: true, themes: ["aidc","comm","data"], short: "宇宙空間での光データ中継ネットワーク（光通信中継所）", detail: "地球観測衛星が地上局の上空に来るのを待たず、宇宙空間で光レーザー中継して即時データ送信する次世代インフラ。", supply: ["nec","pl"], capital: [] },
 
   // Layer 2 (18)
-  { id: "spacex", layer: 2, name: "SpaceX", country: "US", ticker: "未上場", capLabel: "$350B", capB: 350, jp: false, pick: true, themes: ["aidc","comm","moon","ssa","station"], short: "再使用ロケットで圧倒的シェア＋月着陸船Starship HLS", detail: "Falcon 9で世界の打ち上げ市場を牽引し、Starshipで火星移住およびNASAアルテミス計画の有人月面着陸船（HLS）を担う。", supply: ["starlink","irdm","gsat","asts","eutelsat","starcloud","varda"], capital: ["starlink","goog"] },
-  { id: "rtx", layer: 2, name: "RTX", country: "US", ticker: "RTX", capLabel: "$165B", capB: 165, jp: false, pick: true, themes: ["moon","ssa"], short: "衛星搭載ペイロード・宇宙防衛・通信システム巨人", detail: "航空宇宙防衛大手。軍用・科学衛星のセンサーやペイロード、宇宙探査・ミサイル追跡向けシステムを幅広く供給。", supply: ["lmt","noc"], capital: [] },
-  { id: "ba", layer: 2, name: "Boeing", country: "US", ticker: "BA", capLabel: "$120B", capB: 120, jp: false, pick: true, themes: ["moon","station"], short: "月・火星向け超大型ロケット「SLS」コアステージ開発", detail: "NASAのアルテミス計画で使用される超大型ロケットSLSのコアステージを担当。ISS運用支援でも長年の実績。", supply: ["lmt","lhx"], capital: [] },
-  { id: "lmt", layer: 2, name: "Lockheed Martin", country: "US", ticker: "LMT", capLabel: "$118B", capB: 118, jp: false, pick: true, themes: ["moon","ssa"], short: "アルテミス有人宇宙船「オリオン」・火星探査機プライム", detail: "有人月・火星探査船オリオンの開発元であり、火星着陸機・防衛衛星でも長年の実績を持つ米国宇宙防衛の巨人。", supply: ["ba","lhx","mhi"], capital: [] },
-  { id: "noc", layer: 2, name: "Northrop Grumman", country: "US", ticker: "NOC", capLabel: "$76B", capB: 76, jp: false, pick: true, themes: ["moon","ssa","station"], short: "大型固体ブースター・衛星バス・軌道上燃料補給技術", detail: "SLS向け大型固体ブースターや月周回拠点Gateway居住モジュール、衛星寿命延長機を手掛ける。", supply: ["ba","lmt"], capital: [] },
-  { id: "lhx", layer: 2, name: "L3Harris", country: "US", ticker: "LHX", capLabel: "$46B", capB: 46, jp: false, pick: true, themes: ["moon","ssa"], short: "ロケット推進系（Aerojet Rocketdyne）・宇宙センサー", detail: "Aerojet Rocketdyne買収により、SLSや各種探査機の主力エンジン・推進システムを握る「推進系のツルハシ」。", supply: ["ba","lmt","noc"], capital: [] },
-  { id: "mhi", layer: 2, name: "三菱重工業", country: "JP", ticker: "7011", capLabel: "$45B", capB: 45, jp: true, pick: true, themes: ["comm","moon","ssa"], short: "日本の基幹ロケット「H3」プライム企業（打ち上げ中枢）", detail: "日本の宇宙輸送インフラの中核であるH3ロケットを開発・製造。月面探査機や政府・民間衛星の打ち上げを担う。", supply: ["ihi","khi","melco","qps","synspective"], capital: [] },
-  { id: "blue", layer: 2, name: "Blue Origin", country: "US", ticker: "未上場", capLabel: "$15B", capB: 15, jp: false, pick: true, themes: ["comm","moon","station"], short: "大型ロケットNew Glenn＋有人月面着陸船Blue Moon", detail: "Amazon Kuiper打ち上げやアルテミス計画の月面着陸船に加え、商業宇宙ステーション構想「Orbital Reef」を推進。", supply: ["kuiper","asts"], capital: [] },
-  { id: "rklb", layer: 2, name: "Rocket Lab", country: "US", ticker: "RKLB", capLabel: "$12B", capB: 12, jp: false, pick: true, themes: ["aidc","moon","ssa","station","data"], short: "小型ロケットElectron＋宇宙機製造・宇宙用太陽電池", detail: "ロケット打ち上げから衛星バス・太陽電池・軌道上制御まで垂直統合する中堅宇宙インフラの筆頭格。", supply: ["pl","bsky","rdw","varda"], capital: [] },
-  { id: "axiom", layer: 2, name: "Axiom Space", country: "US", ticker: "未上場", capLabel: "$3.0B", capB: 3.0, jp: false, pick: true, themes: ["moon","station"], short: "次世代宇宙服（AxEMU）＆商業宇宙ステーション開発", detail: "アルテミス計画向けの次世代船外活動用宇宙服と、ポストISSを担う商用宇宙ステーションモジュールを開発。", supply: ["spacex","lmt"], capital: [] },
-  { id: "firefly", layer: 2, name: "Firefly Aerospace", country: "US", ticker: "未上場", capLabel: "$2.0B", capB: 2.0, jp: false, pick: true, themes: ["moon","ssa"], short: "月面着陸船「Blue Ghost」・中小型ロケットAlpha", detail: "NASAの商業月面輸送（CLPS）に選定され、月面着陸船Blue Ghostによる輸送や即時打ち上げ（防衛用途）を手掛ける。", supply: ["spacex"], capital: [] },
-  { id: "lunr", layer: 2, name: "Intuitive Machines", country: "US", ticker: "LUNR", capLabel: "$1.8B", capB: 1.8, jp: false, pick: true, themes: ["moon"], short: "NASA商業月面輸送（CLPS）の代表格ランダー企業", detail: "複数回の月面輸送契約と月面データ中継網契約を受注する商業月面着陸船（ランダー）のリーディング企業。", supply: ["spacex"], capital: [] },
+  { id: "spacex", layer: 2, name: "SpaceX", country: "US", ticker: "SPCX", capLabel: "$2.1T", capB: 2070, jp: false, pick: true, themes: ["aidc","comm","moon","ssa","station"], short: "再使用ロケットで圧倒的シェア＋月着陸船Starship HLS（2026年6月上場）", detail: "Falcon 9で世界の打ち上げ市場を牽引し、Starshipで火星移住およびNASAアルテミス計画の有人月面着陸船（HLS）を担う。2026年6月にNasdaqへ上場（SPCX）。", supply: ["starlink","irdm","gsat","asts","eutelsat","starcloud","varda"], capital: ["starlink","goog"] },
+  { id: "rtx", layer: 2, name: "RTX", country: "US", ticker: "RTX", capLabel: "$265B", capB: 265, jp: false, pick: true, themes: ["moon","ssa"], short: "衛星搭載ペイロード・宇宙防衛・通信システム巨人", detail: "航空宇宙防衛大手。軍用・科学衛星のセンサーやペイロード、宇宙探査・ミサイル追跡向けシステムを幅広く供給。", supply: ["lmt","noc"], capital: [] },
+  { id: "ba", layer: 2, name: "Boeing", country: "US", ticker: "BA", capLabel: "$121B", capB: 121, jp: false, pick: true, themes: ["moon","station"], short: "月・火星向け超大型ロケット「SLS」コアステージ開発", detail: "NASAのアルテミス計画で使用される超大型ロケットSLSのコアステージを担当。ISS運用支援でも長年の実績。", supply: ["lmt","lhx"], capital: [] },
+  { id: "lmt", layer: 2, name: "Lockheed Martin", country: "US", ticker: "LMT", capLabel: "$135B", capB: 135, jp: false, pick: true, themes: ["moon","ssa"], short: "アルテミス有人宇宙船「オリオン」・火星探査機プライム", detail: "有人月・火星探査船オリオンの開発元であり、火星着陸機・防衛衛星でも長年の実績を持つ米国宇宙防衛の巨人。", supply: ["ba","lhx","mhi"], capital: [] },
+  { id: "noc", layer: 2, name: "Northrop Grumman", country: "US", ticker: "NOC", capLabel: "$78B", capB: 78, jp: false, pick: true, themes: ["moon","ssa","station"], short: "大型固体ブースター・衛星バス・軌道上燃料補給技術", detail: "SLS向け大型固体ブースターや月周回拠点Gateway居住モジュール、衛星寿命延長機を手掛ける。", supply: ["ba","lmt"], capital: [] },
+  { id: "lhx", layer: 2, name: "L3Harris", country: "US", ticker: "LHX", capLabel: "$48B", capB: 48, jp: false, pick: true, themes: ["moon","ssa"], short: "ロケット推進系（Aerojet Rocketdyne）・宇宙センサー", detail: "Aerojet Rocketdyne買収により、SLSや各種探査機の主力エンジン・推進システムを握る「推進系のツルハシ」。", supply: ["ba","lmt","noc"], capital: [] },
+  { id: "mhi", layer: 2, name: "三菱重工業", country: "JP", ticker: "7011", capLabel: "$67B", capB: 67, jp: true, pick: true, themes: ["comm","moon","ssa"], short: "日本の基幹ロケット「H3」プライム企業（打ち上げ中枢）", detail: "日本の宇宙輸送インフラの中核であるH3ロケットを開発・製造。月面探査機や政府・民間衛星の打ち上げを担う。", supply: ["ihi","khi","melco","qps","synspective"], capital: [] },
+  { id: "blue", layer: 2, name: "Blue Origin", country: "US", ticker: "未上場", capLabel: "$140B", capB: 140, jp: false, pick: true, themes: ["comm","moon","station"], short: "大型ロケットNew Glenn＋有人月面着陸船Blue Moon", detail: "Amazon Leo打ち上げやアルテミス計画の月面着陸船に加え、商業宇宙ステーション構想「Orbital Reef」を推進。2026年12月に初の外部資金調達（Amazon・NVIDIA等が参加、評価額1,400億ドル超）。", supply: ["kuiper","asts"], capital: ["kuiper","nvda"] },
+  { id: "rklb", layer: 2, name: "Rocket Lab", country: "US", ticker: "RKLB", capLabel: "$38B", capB: 38, jp: false, pick: true, themes: ["aidc","moon","ssa","station","data"], short: "小型ロケットElectron＋宇宙機製造・宇宙用太陽電池", detail: "ロケット打ち上げから衛星バス・太陽電池・軌道上制御まで垂直統合する中堅宇宙インフラの筆頭格。", supply: ["pl","bsky","rdw","varda"], capital: [] },
+  { id: "axiom", layer: 2, name: "Axiom Space", country: "US", ticker: "未上場", capLabel: "$2.5B", capB: 2.5, jp: false, pick: true, themes: ["moon","station"], short: "次世代宇宙服（AxEMU）＆商業宇宙ステーション開発", detail: "アルテミス計画向けの次世代船外活動用宇宙服と、ポストISSを担う商用宇宙ステーションモジュールを開発。", supply: ["spacex","lmt"], capital: [] },
+  { id: "firefly", layer: 2, name: "Firefly Aerospace", country: "US", ticker: "FLY", capLabel: "$3.3B", capB: 3.3, jp: false, pick: true, themes: ["moon","ssa"], short: "月面着陸船「Blue Ghost」・中小型ロケットAlpha", detail: "NASAの商業月面輸送（CLPS）に選定され、月面着陸船Blue Ghostによる輸送や即時打ち上げ（防衛用途）を手掛ける。2025年8月にNasdaq上場。", supply: ["spacex"], capital: [] },
+  { id: "lunr", layer: 2, name: "Intuitive Machines", country: "US", ticker: "LUNR", capLabel: "$1.7B", capB: 1.7, jp: false, pick: true, themes: ["moon"], short: "NASA商業月面輸送（CLPS）の代表格ランダー企業", detail: "複数回の月面輸送契約と月面データ中継網契約を受注する商業月面着陸船（ランダー）のリーディング企業。", supply: ["spacex"], capital: [] },
   { id: "varda", layer: 2, name: "Varda Space", country: "US", ticker: "未上場", capLabel: "$1.2B", capB: 1.2, jp: false, pick: true, themes: ["station"], short: "微小重力環境での宇宙創薬・再突入カプセル製造", detail: "宇宙空間の無重力環境を利用して結晶化させた医薬品原料を、自社カプセルで地球へ持ち帰る宇宙製造のパイオニア。", supply: ["rklb","spacex"], capital: [] },
-  { id: "rdw", layer: 2, name: "Redwire", country: "US", ticker: "RDW", capLabel: "$1.1B", capB: 1.1, jp: false, pick: true, themes: ["aidc","moon","station"], short: "宇宙用展開型太陽電池（ROSA）・軌道上製造インフラ", detail: "ISSや商業ステーション、宇宙AIデータセンターに不可欠な展開型太陽電池パネルや軌道上製造機器を提供。", supply: ["starcloud","rklb","noc"], capital: [] },
-  { id: "voyager", layer: 2, name: "Voyager Space", country: "US", ticker: "未上場", capLabel: "$1.0B", capB: 1.0, jp: false, pick: true, themes: ["station"], short: "ポストISSの商業宇宙ステーション「Starlab」を主導", detail: "Airbusや三菱商事等と連携し、ISS後継となる商業宇宙ステーションStarlabの設計・開発・商業運営を推進。", supply: ["spacex","lmt"], capital: [] },
-  { id: "synspective", layer: 2, name: "Synspective", country: "JP", ticker: "290A", capLabel: "$0.5B", capB: 0.5, jp: true, pick: true, themes: ["ssa","data"], short: "小型SAR衛星の開発・製造（夜間・雲天でも観測可能）", detail: "合成開口レーダー（SAR）を搭載した小型衛星を自社製造・運用。全天候型の地球観測ソリューションを国内外へ展開。", supply: ["rklb","mhi"], capital: [] },
-  { id: "qps", layer: 2, name: "QPS研究所", country: "JP", ticker: "5595", capLabel: "$0.4B", capB: 0.4, jp: true, pick: true, themes: ["ssa","data"], short: "高精細小型SAR衛星コンステレーションの構築・運用", detail: "軽量・低コストかつ高精細な小型SAR衛星を開発。準リアルタイムの観測インフラ構築を進め、防衛・防災需要を取り込む。", supply: ["rklb","mhi"], capital: [] },
+  { id: "rdw", layer: 2, name: "Redwire", country: "US", ticker: "RDW", capLabel: "$1.5B", capB: 1.5, jp: false, pick: true, themes: ["aidc","moon","station"], short: "宇宙用展開型太陽電池（ROSA）・軌道上製造インフラ", detail: "ISSや商業ステーション、宇宙AIデータセンターに不可欠な展開型太陽電池パネルや軌道上製造機器を提供。", supply: ["starcloud","rklb","noc"], capital: [] },
+  { id: "voyager", layer: 2, name: "Voyager Technologies", country: "US", ticker: "VOYG", capLabel: "$1.2B", capB: 1.2, jp: false, pick: true, themes: ["station"], short: "ポストISSの商業宇宙ステーション「Starlab」を主導", detail: "Airbusや三菱商事等と連携し、ISS後継となる商業宇宙ステーションStarlabの設計・開発・商業運営を推進。2025年6月にNYSE上場。", supply: ["spacex","lmt"], capital: [] },
+  { id: "synspective", layer: 2, name: "Synspective", country: "JP", ticker: "290A", capLabel: "$0.7B", capB: 0.7, jp: true, pick: true, themes: ["ssa","data"], short: "小型SAR衛星の開発・製造（夜間・雲天でも観測可能）", detail: "合成開口レーダー（SAR）を搭載した小型衛星を自社製造・運用。全天候型の地球観測ソリューションを国内外へ展開。", supply: ["rklb","mhi"], capital: [] },
+  { id: "qps", layer: 2, name: "QPSホールディングス", country: "JP", ticker: "464A", capLabel: "$0.4B", capB: 0.4, jp: true, pick: true, themes: ["ssa","data"], short: "高精細小型SAR衛星コンステレーションの構築・運用", detail: "QPS研究所を中核とする持株会社（2025年12月に移行）。軽量・低コストかつ高精細な小型SAR衛星を開発し、準リアルタイムの観測インフラ構築で防衛・防災需要を取り込む。", supply: ["rklb","mhi"], capital: [] },
   { id: "ispace", layer: 2, name: "ispace", country: "JP", ticker: "9348", capLabel: "$0.3B", capB: 0.3, jp: true, pick: true, themes: ["moon"], short: "日本発の月面開発ベンチャー・米国CLPS 2選定企業", detail: "月面着陸船（ランダー）による輸送サービスと月面データ事業を展開。米国子会社がNASAのCLPS 2選定企業入りし国際案件に参画。", supply: ["spacex"], capital: [] },
 
-  // Layer 1 (16)
-  { id: "txn", layer: 1, name: "Texas Instruments", country: "US", ticker: "TXN", capLabel: "$185B", capB: 185, jp: false, pick: true, themes: ["aidc","comm","moon","ssa"], short: "宇宙グレードの耐放射線パワーIC・アナログ半導体", detail: "衛星・探査機・ロケットの電源制御に欠かせない高信頼・耐放射線アナログ半導体を世界中に供給。", supply: ["lmt","rtx","spacex"], capital: [] },
-  { id: "shinetsu", layer: 1, name: "信越化学工業", country: "JP", ticker: "4063", capLabel: "$78B", capB: 78, jp: true, pick: true, themes: ["aidc","moon","station"], short: "宇宙用シリコーン（極端な温度差に耐える封止・熱対策）", detail: "宇宙空間の激しい温度変化や放射線に耐える特殊シリコーン・封止材を供給。AI半導体と宇宙の両方で「ツルハシ」を担う。", supply: ["melco","nec","lmt"], capital: [] },
-  { id: "hwm", layer: 1, name: "Howmet Aerospace", country: "US", ticker: "HWM", capLabel: "$45B", capB: 45, jp: false, pick: true, themes: ["moon","ssa"], short: "ロケットエンジン・機体向けの超耐熱合金・チタン鍛造", detail: "高温・高圧の極限環境に耐える超耐熱合金や精密鋳造・チタン部品を供給する航空宇宙素材の巨人。", supply: ["ba","lhx","spacex"], capital: [] },
-  { id: "mchp", layer: 1, name: "Microchip Tech", country: "US", ticker: "MCHP", capLabel: "$38B", capB: 38, jp: false, pick: true, themes: ["aidc","comm","moon","ssa"], short: "耐放射線（Rad-Hard）宇宙用FPGA・マイコン大手", detail: "月・火星探査機や通信衛星の「頭脳」として採用実績が非常に豊富な宇宙用半導体サプライヤー。", supply: ["lmt","rklb","noc"], capital: [] },
-  { id: "hei", layer: 1, name: "Heico", country: "US", ticker: "HEI", capLabel: "$34B", capB: 34, jp: false, pick: true, themes: ["comm","moon","ssa"], short: "航空宇宙向け電子部品・耐放射線コンポーネント大手", detail: "衛星・ロケット・探査機向けの高信頼電子部品や電源モジュールを幅広く手掛ける高収益な部品企業。", supply: ["rtx","ba","lmt"], capital: [] },
-  { id: "melco", layer: 1, name: "三菱電機", country: "JP", ticker: "6503", capLabel: "$34B", capB: 34, jp: true, pick: true, themes: ["comm","moon","ssa"], short: "衛星バス・通信機器・地上局アンテナで国内トップ級", detail: "気象・測位・通信衛星から地上局アンテナ、月面探査関連コンポーネントまで手掛ける日本の宇宙インフラ中核。", supply: ["mhi","jsat"], capital: [] },
-  { id: "nec", layer: 1, name: "NEC", country: "JP", ticker: "6701", capLabel: "$24B", capB: 24, jp: true, pick: true, themes: ["comm","moon","ssa","data"], short: "衛星システム・地球観測レーダー・宇宙光通信技術", detail: "「はやぶさ」等で培った深宇宙探査技術と衛星システム、衛星間光通信（LUCAS等）で世界的実績を持つ。", supply: ["mhi","warpspace"], capital: [] },
-  { id: "tdy", layer: 1, name: "Teledyne Tech", country: "US", ticker: "TDY", capLabel: "$22B", capB: 22, jp: false, pick: true, themes: ["aidc","moon","ssa","data"], short: "衛星搭載用の赤外線・光学イメージセンサー世界大手", detail: "宇宙望遠鏡や地球観測・惑星探査機の「目」となる高性能イメージセンサーで圧倒的な地位を確立。", supply: ["lmt","noc","pl"], capital: [] },
-  { id: "toray", layer: 1, name: "東レ", country: "JP", ticker: "3402", capLabel: "$9.5B", capB: 9.5, jp: true, pick: true, themes: ["moon","station"], short: "ロケット機体・太陽電池パネル向けの軽量・高強度炭素繊維", detail: "打ち上げコスト削減に直結する「軽くて強い」炭素繊維複合材で世界トップシェア。ロケット・衛星でも不可欠。", supply: ["mhi","khi","ba"], capital: [] },
-  { id: "ihi", layer: 1, name: "IHI", country: "JP", ticker: "7013", capLabel: "$8.8B", capB: 8.8, jp: true, pick: true, themes: ["moon","ssa"], short: "ロケットエンジン・固体燃料ブースター・宇宙輸送推進系", detail: "イプシロンロケットやH3向け固体ロケットブースター、衛星用スラスターなど日本の推進系の要。", supply: ["mhi"], capital: [] },
-  { id: "khi", layer: 1, name: "川崎重工業", country: "JP", ticker: "7012", capLabel: "$7.2B", capB: 7.2, jp: true, pick: true, themes: ["moon","station"], short: "ロケットフェアリング・衛星分離機構・宇宙ステーション機器", detail: "H3ロケットの先端フェアリング（衛星を守るカバー）や分離機構、宇宙空間のロボット・環境制御機器を担当。", supply: ["mhi"], capital: [] },
-  { id: "hxl", layer: 1, name: "Hexcel", country: "US", ticker: "HXL", capLabel: "$5.2B", capB: 5.2, jp: false, pick: true, themes: ["moon","station"], short: "ロケット・衛星構造体向けの先端炭素繊維複合材", detail: "欧米の宇宙機・ロケット構造体向けにハニカム構造材や高弾性炭素繊維を供給する素材メーカー。", supply: ["ba","lmt","rtx"], capital: [] },
-  { id: "mp", layer: 1, name: "MP Materials", country: "US", ticker: "MP", capLabel: "$3.2B", capB: 3.2, jp: false, pick: true, themes: ["ssa"], short: "衛星モーター・姿勢制御アクチュエータ用レアアース", detail: "米国最大のレアアース生産企業。防衛・衛星姿勢制御モーター向け高性能磁石のサプライチェーンを国内で確保。", supply: ["lmt","rtx"], capital: [] },
-  { id: "astroscale", layer: 1, name: "アストロスケールHD", country: "JP", ticker: "186A", capLabel: "$0.9B", capB: 0.9, jp: true, pick: true, themes: ["comm","ssa"], short: "軌道上サービス（デブリ除去・衛星寿命延長の保守インフラ）", detail: "増え続ける衛星コンステレーションを事故から守る「宇宙の道路掃除・ロードサービス」。SSA/STMと並ぶ必須インフラ。", supply: ["jsat","leolabs"], capital: ["jsat"] }
+  // Layer 1 (15)
+  { id: "txn", layer: 1, name: "Texas Instruments", country: "US", ticker: "TXN", capLabel: "$266B", capB: 266, jp: false, pick: true, themes: ["aidc","comm","moon","ssa"], short: "宇宙グレードの耐放射線パワーIC・アナログ半導体", detail: "衛星・探査機・ロケットの電源制御に欠かせない高信頼・耐放射線アナログ半導体を世界中に供給。", supply: ["lmt","rtx","spacex"], capital: [] },
+  { id: "shinetsu", layer: 1, name: "信越化学工業", country: "JP", ticker: "4063", capLabel: "$64B", capB: 64, jp: true, pick: true, themes: ["aidc","moon","station"], short: "宇宙用シリコーン（極端な温度差に耐える封止・熱対策）", detail: "宇宙空間の激しい温度変化や放射線に耐える特殊シリコーン・封止材を供給。AI半導体と宇宙の両方で「ツルハシ」を担う。", supply: ["melco","nec","lmt"], capital: [] },
+  { id: "hwm", layer: 1, name: "Howmet Aerospace", country: "US", ticker: "HWM", capLabel: "$96B", capB: 96, jp: false, pick: true, themes: ["moon","ssa"], short: "ロケットエンジン・機体向けの超耐熱合金・チタン鍛造", detail: "高温・高圧の極限環境に耐える超耐熱合金や精密鋳造・チタン部品を供給する航空宇宙素材の巨人。", supply: ["ba","lhx","spacex"], capital: [] },
+  { id: "mchp", layer: 1, name: "Microchip Tech", country: "US", ticker: "MCHP", capLabel: "$35B", capB: 35, jp: false, pick: true, themes: ["aidc","comm","moon","ssa"], short: "耐放射線（Rad-Hard）宇宙用FPGA・マイコン大手", detail: "月・火星探査機や通信衛星の「頭脳」として採用実績が非常に豊富な宇宙用半導体サプライヤー。", supply: ["lmt","rklb","noc"], capital: [] },
+  { id: "hei", layer: 1, name: "Heico", country: "US", ticker: "HEI", capLabel: "$48B", capB: 48, jp: false, pick: true, themes: ["comm","moon","ssa"], short: "航空宇宙向け電子部品・耐放射線コンポーネント大手", detail: "衛星・ロケット・探査機向けの高信頼電子部品や電源モジュールを幅広く手掛ける高収益な部品企業。", supply: ["rtx","ba","lmt"], capital: [] },
+  { id: "melco", layer: 1, name: "三菱電機", country: "JP", ticker: "6503", capLabel: "$65B", capB: 65, jp: true, pick: true, themes: ["comm","moon","ssa"], short: "衛星バス・通信機器・地上局アンテナで国内トップ級", detail: "気象・測位・通信衛星から地上局アンテナ、月面探査関連コンポーネントまで手掛ける日本の宇宙インフラ中核。", supply: ["mhi","jsat"], capital: [] },
+  { id: "nec", layer: 1, name: "NEC", country: "JP", ticker: "6701", capLabel: "$45B", capB: 45, jp: true, pick: true, themes: ["comm","moon","ssa","data"], short: "衛星システム・地球観測レーダー・宇宙光通信技術", detail: "「はやぶさ」等で培った深宇宙探査技術と衛星システム、衛星間光通信（LUCAS等）で世界的実績を持つ。", supply: ["mhi","warpspace"], capital: [] },
+  { id: "tdy", layer: 1, name: "Teledyne Tech", country: "US", ticker: "TDY", capLabel: "$30B", capB: 30, jp: false, pick: true, themes: ["aidc","moon","ssa","data"], short: "衛星搭載用の赤外線・光学イメージセンサー世界大手", detail: "宇宙望遠鏡や地球観測・惑星探査機の「目」となる高性能イメージセンサーで圧倒的な地位を確立。", supply: ["lmt","noc","pl"], capital: [] },
+  { id: "toray", layer: 1, name: "東レ", country: "JP", ticker: "3402", capLabel: "$13B", capB: 13, jp: true, pick: true, themes: ["moon","station"], short: "ロケット機体・太陽電池パネル向けの軽量・高強度炭素繊維", detail: "打ち上げコスト削減に直結する「軽くて強い」炭素繊維複合材で世界トップシェア。ロケット・衛星でも不可欠。", supply: ["mhi","khi","ba"], capital: [] },
+  { id: "ihi", layer: 1, name: "IHI", country: "JP", ticker: "7013", capLabel: "$16B", capB: 16, jp: true, pick: true, themes: ["moon","ssa"], short: "ロケットエンジン・固体燃料ブースター・宇宙輸送推進系", detail: "イプシロンロケットやH3向け固体ロケットブースター、衛星用スラスターなど日本の推進系の要。", supply: ["mhi"], capital: [] },
+  { id: "khi", layer: 1, name: "川崎重工業", country: "JP", ticker: "7012", capLabel: "$9.9B", capB: 9.9, jp: true, pick: true, themes: ["moon","station"], short: "ロケットフェアリング・衛星分離機構・宇宙ステーション機器", detail: "H3ロケットの先端フェアリング（衛星を守るカバー）や分離機構、宇宙空間のロボット・環境制御機器を担当。", supply: ["mhi"], capital: [] },
+  { id: "moog", layer: 1, name: "Moog", country: "US", ticker: "MOG.A", capLabel: "$10B", capB: 10.3, jp: false, pick: true, themes: ["moon","ssa","station"], short: "衛星・探査機の推進装置（スラスター）・姿勢制御アクチュエータ", detail: "人工衛星や探査機の推進系（スラスター・推進バルブ）、姿勢制御用アクチュエータ、宇宙機用アビオニクスを供給する航空宇宙部品の老舗。防衛・有人宇宙機向けにも実績を持つ。", supply: ["lmt","noc","ba"], capital: [] },
+  { id: "hxl", layer: 1, name: "Hexcel", country: "US", ticker: "HXL", capLabel: "$5.9B", capB: 5.9, jp: false, pick: true, themes: ["moon","station"], short: "ロケット・衛星構造体向けの先端炭素繊維複合材", detail: "欧米の宇宙機・ロケット構造体向けにハニカム構造材や高弾性炭素繊維を供給する素材メーカー。", supply: ["ba","lmt","rtx"], capital: [] },
+  { id: "mp", layer: 1, name: "MP Materials", country: "US", ticker: "MP", capLabel: "$5.9B", capB: 5.9, jp: false, pick: true, themes: ["ssa"], short: "衛星モーター・姿勢制御アクチュエータ用レアアース", detail: "米国最大のレアアース生産企業。防衛・衛星姿勢制御モーター向け高性能磁石のサプライチェーンを国内で確保。", supply: ["lmt","rtx"], capital: [] },
+  { id: "astroscale", layer: 1, name: "アストロスケールHD", country: "JP", ticker: "186A", capLabel: "$0.8B", capB: 0.8, jp: true, pick: true, themes: ["comm","ssa"], short: "軌道上サービス（デブリ除去・衛星寿命延長の保守インフラ）", detail: "増え続ける衛星コンステレーションを事故から守る「宇宙の道路掃除・ロードサービス」。SSA/STMと並ぶ必須インフラ。", supply: ["jsat","leolabs"], capital: ["jsat"] }
 ];
 
 const byId = Object.fromEntries(COMPANIES.map(c => [c.id, c]));
